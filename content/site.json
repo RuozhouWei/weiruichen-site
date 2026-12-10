@@ -1,0 +1,774 @@
+{
+  "name": {
+    "zh": "陈惟蕊",
+    "en": "Chen Weirui"
+  },
+  "domain": "https://weiruichenstudio.com/",
+  "contact": {
+    "email": "",
+    "instagram": "",
+    "wechat": ""
+  },
+  "ui": {
+    "zh": {
+      "home": "首页",
+      "works": "作品",
+      "exhibitions": "展览",
+      "about": "关于",
+      "texts": "艺评",
+      "news": "新闻",
+      "menu": "菜单",
+      "close": "关闭",
+      "all": "全部",
+      "solo": "个展",
+      "group": "群展",
+      "matchstick": "火柴计划",
+      "painting": "绘画 · 水墨",
+      "photography": "摄影",
+      "mixed": "综合材料",
+      "seeing": "视悟系列",
+      "current": "近期展览",
+      "viewShow": "查看展览",
+      "viewAll": "查看全部",
+      "selected": "作品系列",
+      "latest": "评论与报道",
+      "back": "返回",
+      "prev": "上一件",
+      "next": "下一件",
+      "year": "年份",
+      "size": "尺寸",
+      "medium": "材料",
+      "series": "系列",
+      "category": "类别",
+      "details": "局部",
+      "moreSeries": "同系列作品",
+      "installation": "展览现场",
+      "poster": "海报",
+      "bio": "简介",
+      "cv": "简历",
+      "education": "教育",
+      "soloShows": "个展",
+      "groupShows": "群展",
+      "books": "参与书籍创作",
+      "collections": "公共收藏",
+      "contact": "联系",
+      "read": "阅读全文",
+      "readOn": "原文链接",
+      "by": "文",
+      "source": "来源",
+      "printed": "纸媒",
+      "fullTextZh": "",
+      "traditional": "原文为繁体中文。",
+      "rights": "版权所有",
+      "top": "回到顶部",
+      "lang": "EN",
+      "langLabel": "Switch to English",
+      "worksCount": "{n} 件作品",
+      "imgCount": "{n} 张图片",
+      "viewImage": "查看大图",
+      "featured": "精选作品",
+      "skip": "跳到正文",
+      "excerpt": "节选"
+    },
+    "en": {
+      "home": "Home",
+      "works": "Portfolio",
+      "exhibitions": "Exhibitions",
+      "about": "About",
+      "texts": "Criticism",
+      "news": "News",
+      "menu": "Menu",
+      "close": "Close",
+      "all": "All",
+      "solo": "Solo",
+      "group": "Group",
+      "matchstick": "Matchstick Project",
+      "painting": "Painting & Ink",
+      "photography": "Photography",
+      "mixed": "Mixed Media",
+      "seeing": "Seeing Enlightenment",
+      "current": "Recent exhibition",
+      "viewShow": "View exhibition",
+      "viewAll": "View all",
+      "selected": "Series",
+      "latest": "Writing & press",
+      "back": "Back",
+      "prev": "Previous",
+      "next": "Next",
+      "year": "Year",
+      "size": "Dimensions",
+      "medium": "Medium",
+      "series": "Series",
+      "category": "Category",
+      "details": "Details",
+      "moreSeries": "More from this series",
+      "installation": "Installation views",
+      "poster": "Poster",
+      "bio": "Biography",
+      "cv": "CV",
+      "education": "Education",
+      "soloShows": "Solo exhibitions",
+      "groupShows": "Group exhibitions",
+      "books": "Book projects",
+      "collections": "Public collections",
+      "contact": "Contact",
+      "read": "Read",
+      "readOn": "Read at source",
+      "by": "Text by",
+      "source": "Source",
+      "printed": "Print",
+      "fullTextZh": "The full essay is published in Chinese.",
+      "traditional": "",
+      "rights": "All rights reserved",
+      "top": "Back to top",
+      "lang": "中文",
+      "langLabel": "切换到中文",
+      "worksCount": "{n} works",
+      "imgCount": "{n} images",
+      "viewImage": "View larger",
+      "featured": "Featured works",
+      "skip": "Skip to content",
+      "excerpt": "Excerpt"
+    }
+  },
+  "tagline": {
+    "zh": "从木到火，再归于木。",
+    "en": "From timber to fire, and back to wood."
+  },
+  "bio": {
+    "zh": [
+      "陈惟蕊，1982 年生于上海，毕业于中国美术学院，现生活、工作于上海。重返纯艺术创作之前，曾从事数字游戏行业。",
+      "其实践以材料的生命周期为核心，通过燃烧、计时、保存与重组，使时间成为可被感知的物质经验。自 2025 年起展开的《火柴计划》延伸出《生命矩阵》《重生》《山水》等系列：艺术家亲手划燃火柴、记录每一次燃烧，再将燃尽的残骸嵌回椴木之中，从木到火，再归于木。",
+      "更早的《灰色地带》《视悟系列》与纸本水墨作品，以黑白、线性与东方哲学持续追问信仰、存在与虚空。作品曾于伦敦茂美术馆、庇护教堂、千禧画廊，上海刘海粟美术馆，深圳红立方美术馆及东京都美术馆等地展出，并为刘海粟美术馆收藏。"
+    ],
+    "en": [
+      "Chen Weirui (b. 1982, Shanghai) graduated from the China Academy of Art and lives and works in Shanghai. Before returning to fine art, Chen worked in the digital games industry.",
+      "The practice centres on the life cycles of materials, using combustion, timing, preservation and recombination to make time materially perceptible. Since 2025 the Matchstick Project has grown into the series Life Matrix, Rebirth and Shanshui: each match is struck by hand and its burn recorded, and the spent remains are inlaid back into basswood, from timber to fire and back to wood.",
+      "Earlier bodies of work, the Grey Zone paintings, the Seeing Enlightenment photographs and ink works on paper, pursue questions of faith, existence and emptiness through black, white and line. Chen's work has been shown at Mall Galleries, Asylum Chapel and Millennium Gallery in London, Liu Haisu Art Museum in Shanghai, Red Cube Art Museum in Shenzhen and Tokyo Metropolitan Art Museum, and is in the collection of the Liu Haisu Art Museum."
+    ]
+  },
+  "education": [
+    {
+      "year": "",
+      "zh": "中国美术学院",
+      "en": "China Academy of Art"
+    }
+  ],
+  "shows": [
+    {
+      "slug": "2026-roar-mall-galleries",
+      "type": "group",
+      "year": "2026",
+      "title": {
+        "zh": "ROAR · SWANFALL 2026 年度展｜独立单元「归尘」",
+        "en": "ROAR · SWANFALL Annual Exhibition 2026 — Flames to Dust"
+      },
+      "venue": {
+        "zh": "茂美术馆",
+        "en": "Mall Galleries"
+      },
+      "city": {
+        "zh": "伦敦",
+        "en": "London"
+      },
+      "dates": {
+        "zh": "2026.08.24 – 08.29",
+        "en": "24 – 29 August 2026"
+      },
+      "text": {
+        "zh": "作为 SWANFALL 2026 年度展览 ROAR 中的独立策展单元，「归尘」呈现陈惟蕊「火柴计划 - 重生」系列中的七件作品。如果 ROAR 指向强度被释放的瞬间，「归尘」则将视线转向强度消退之后仍然存在的部分。",
+        "en": "Presented as a solo programme of ROAR, SWANFALL Annual Exhibition 2026, Flames to Dust brings together seven works from Chen Weirui's Matchstick Project – Rebirth series. If ROAR suggests a moment of released intensity, Flames to Dust turns towards what remains after that intensity has passed."
+      },
+      "textLink": "flames-to-dust"
+    },
+    {
+      "slug": "2026-corner-light",
+      "type": "group",
+      "year": "2026",
+      "title": {
+        "zh": "隅·光",
+        "en": "Corner · Light"
+      },
+      "venue": {
+        "zh": "叁柒贰叁美术馆",
+        "en": "3723 Art Museum"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2026",
+      "title": {
+        "zh": "美丽上海·美好生活",
+        "en": "Beautiful Shanghai · Better Life"
+      },
+      "venue": {
+        "zh": "上海中心大厦艺术长廊",
+        "en": "Shanghai Tower Art Corridor"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "slug": "2025-void",
+      "type": "solo",
+      "year": "2025",
+      "title": {
+        "zh": "虚空",
+        "en": "Void"
+      },
+      "venue": {
+        "zh": "千禧画廊",
+        "en": "Millennium Gallery"
+      },
+      "city": {
+        "zh": "伦敦",
+        "en": "London"
+      }
+    },
+    {
+      "slug": "2025-ashes-to-ashes",
+      "type": "group",
+      "year": "2025",
+      "title": {
+        "zh": "尘归尘",
+        "en": "Ashes to Ashes"
+      },
+      "venue": {
+        "zh": "庇护教堂",
+        "en": "Asylum Chapel"
+      },
+      "city": {
+        "zh": "伦敦",
+        "en": "London"
+      },
+      "text": {
+        "zh": "由 Swanfall Art 策划的冬季群展，以死亡、无常与对永恒的渴望为题。陈惟蕊展出《火柴计划—生命矩阵》系列。",
+        "en": "A winter group exhibition curated by Swanfall Art on mortality, impermanence and the wish for a lasting legacy, showing works from the Matchstick Project – Life Matrix series."
+      },
+      "press": [
+        "culturalee-2025",
+        "ourculture-2025"
+      ]
+    },
+    {
+      "slug": "2025-shanghai-youth-art",
+      "type": "group",
+      "year": "2025",
+      "title": {
+        "zh": "机·智——第十八届上海青年美术大展",
+        "en": "Machine · Wit — 18th Shanghai Youth Art Exhibition"
+      },
+      "venue": {
+        "zh": "刘海粟美术馆",
+        "en": "Liu Haisu Art Museum"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "slug": "2025-chinese-gifts",
+      "type": "group",
+      "year": "2025",
+      "title": {
+        "zh": "穿越时空的中国礼物",
+        "en": "Chinese Gifts Across Time and Space"
+      },
+      "venue": {
+        "zh": "海峡孔子学院",
+        "en": "Strait Confucius Institute"
+      },
+      "city": {
+        "zh": "土耳其",
+        "en": "Türkiye"
+      }
+    },
+    {
+      "slug": "2024-fashion-dunhuang",
+      "type": "group",
+      "year": "2024",
+      "title": {
+        "zh": "时尚·敦煌",
+        "en": "Fashion · Dunhuang"
+      },
+      "venue": {
+        "zh": "大沪联合艺术空间",
+        "en": "Dahu United Art Space"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "slug": "2024-mise-dunhuang",
+      "type": "group",
+      "year": "2024",
+      "title": {
+        "zh": "秘色·敦煌——海上青年艺术家作品邀请展",
+        "en": "Mise · Dunhuang — Invitational Exhibition of Shanghai Young Artists"
+      },
+      "venue": {
+        "zh": "山塘街状元雕花楼 / 苏州二建展厅",
+        "en": "Zhuangyuan Carved Mansion, Shantang Street / Suzhou No.2 Construction Hall"
+      },
+      "city": {
+        "zh": "苏州",
+        "en": "Suzhou"
+      }
+    },
+    {
+      "slug": "2023-recording-faith",
+      "type": "solo",
+      "year": "2023",
+      "title": {
+        "zh": "记录信仰",
+        "en": "Recording Faith"
+      },
+      "venue": {
+        "zh": "红立方美术馆",
+        "en": "Red Cube Art Museum"
+      },
+      "city": {
+        "zh": "深圳",
+        "en": "Shenzhen"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2023",
+      "title": {
+        "zh": "代言——第三届朵云艺“书”节联展",
+        "en": "Endorsement — 3rd Duoyun Book Festival Joint Exhibition"
+      },
+      "venue": {
+        "zh": "朵云书院旗舰店 / 思南书局 / 朵云书院广富林店",
+        "en": "Duoyun Books Flagship / Sinan Books / Duoyun Books Guangfulin"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "slug": "2021-formless-colourless",
+      "type": "solo",
+      "year": "2021",
+      "title": {
+        "zh": "无形无色",
+        "en": "Formless, Colourless"
+      },
+      "venue": {
+        "zh": "灰墙艺术中心",
+        "en": "Grey Wall Art Center"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2020",
+      "title": {
+        "zh": "联合展",
+        "en": "Joint Exhibition"
+      },
+      "venue": {
+        "zh": "JW 万豪酒店",
+        "en": "JW Marriott Hotel"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2019",
+      "title": {
+        "zh": "天地合",
+        "en": "Heaven and Earth United"
+      },
+      "venue": {
+        "zh": "Venue",
+        "en": "Venue"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2019",
+      "title": {
+        "zh": "移动的头脑博物馆",
+        "en": "Mobile Museum of the Mind"
+      },
+      "venue": {
+        "zh": "MUSEU&M",
+        "en": "MUSEU&M"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2018",
+      "title": {
+        "zh": "JAALA 国际交流展 2018",
+        "en": "JAALA International Exhibition 2018"
+      },
+      "venue": {
+        "zh": "东京都美术馆",
+        "en": "Tokyo Metropolitan Art Museum"
+      },
+      "city": {
+        "zh": "东京",
+        "en": "Tokyo"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2018",
+      "title": {
+        "zh": "爱恨离——国际当代艺术群展",
+        "en": "Love, Hate, Parting — International Contemporary Group Show"
+      },
+      "venue": {
+        "zh": "翼树空间",
+        "en": "Yishu Space"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2018",
+      "title": {
+        "zh": "繁星·华美再现",
+        "en": "Stars · Splendour Revisited"
+      },
+      "venue": {
+        "zh": "静安区文化馆",
+        "en": "Jing'an District Cultural Centre"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2017",
+      "title": {
+        "zh": "生死易",
+        "en": "Life, Death, Change"
+      },
+      "venue": {
+        "zh": "同济大学美术馆",
+        "en": "Tongji University Art Museum"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "slug": "2016-express-my-faith",
+      "type": "solo",
+      "year": "2016",
+      "title": {
+        "zh": "把我信仰快递给你",
+        "en": "Express My Faith to You"
+      },
+      "venue": {
+        "zh": "DEHEART 德荷当代艺术中心",
+        "en": "DEHEART Contemporary Art Center"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2016",
+      "title": {
+        "zh": "陆拾回",
+        "en": "Sixty Returns"
+      },
+      "venue": {
+        "zh": "香榭丽舍大道 50 号",
+        "en": "50 Avenue des Champs-Élysées"
+      },
+      "city": {
+        "zh": "巴黎",
+        "en": "Paris"
+      }
+    },
+    {
+      "type": "group",
+      "year": "2015",
+      "title": {
+        "zh": "回想",
+        "en": "Recollection"
+      },
+      "venue": {
+        "zh": "逸夫老洋房",
+        "en": "Yifu Old Villa"
+      },
+      "city": {
+        "zh": "上海",
+        "en": "Shanghai"
+      }
+    }
+  ],
+  "books": [
+    {
+      "year": "2026",
+      "zh": "《何以中国》海报视觉主设计，中国中福会出版社",
+      "en": "What Makes China — lead poster design, China Welfare Institute Publishing House"
+    },
+    {
+      "year": "2025",
+      "zh": "《讲不完的中国故事》，中国中福会出版社",
+      "en": "Endless Chinese Stories, China Welfare Institute Publishing House"
+    },
+    {
+      "year": "2023",
+      "zh": "《中华运动小健将——投壶记》，中国中福会出版社",
+      "en": "Little Chinese Athletes: The Pitch-Pot Tale, China Welfare Institute Publishing House"
+    },
+    {
+      "year": "2022",
+      "zh": "《国学经典、日积月累》，中国中福会出版社",
+      "en": "Chinese Classics, Day by Day, China Welfare Institute Publishing House"
+    },
+    {
+      "year": "2021",
+      "zh": "《大克鼎上的小怪兽》，中国中福会出版社",
+      "en": "The Little Monster on the Da Ke Ding, China Welfare Institute Publishing House"
+    },
+    {
+      "year": "2020",
+      "zh": "《读故事，学古诗》，中国中福会出版社",
+      "en": "Read Stories, Learn Classical Poems, China Welfare Institute Publishing House"
+    },
+    {
+      "year": "2016",
+      "zh": "《京都之美》，上海博物馆",
+      "en": "The Beauty of Kyoto, Shanghai Museum"
+    }
+  ],
+  "collections": [
+    {
+      "zh": "刘海粟美术馆，上海",
+      "en": "Liu Haisu Art Museum, Shanghai"
+    }
+  ],
+  "texts": [
+    {
+      "id": "fire-and-ash",
+      "date": "2026-10-10",
+      "title": {
+        "zh": "火與燼：陳惟蕊《火柴計劃》",
+        "en": "The Fire and the Ash: Chen Weirui's Matchstick Project"
+      },
+      "author": {
+        "zh": "張幻芷",
+        "en": "Huanzhi Zhang"
+      },
+      "pub": {
+        "zh": "ART.ZIP",
+        "en": "ART.ZIP"
+      },
+      "zhTrad": true,
+      "cover": "assets/img/works/rebirth-04.jpg"
+    },
+    {
+      "id": "flames-to-dust",
+      "date": "2026-08-24",
+      "title": {
+        "zh": "归尘：陈惟蕊与生命的物质尺度",
+        "en": "Flames to Dust: Chen Weirui and the Material Measure of Life"
+      },
+      "author": {
+        "zh": "SWANFALL ART",
+        "en": "SWANFALL ART"
+      },
+      "pub": {
+        "zh": "展览文本 · 茂美术馆",
+        "en": "Exhibition text · Mall Galleries"
+      },
+      "cover": "assets/img/works/rebirth-01.jpg",
+      "excerpt": {
+        "zh": [
+          [
+            "p",
+            "陈惟蕊 1982 年出生于上海，现生活并工作于上海。他的实践以材料的生命周期为核心，通过燃烧、计时、保存与重组，使时间成为可被感知的物质经验。火柴进入其创作，部分源自他对 1980 年代上海日常生活的记忆；在作品中，这一寻常物件被重新理解为具有有限时长的生命体，可以被启动、经历时间、消耗、记录，并在燃尽之后以另一种物质状态被保存。"
+          ],
+          [
+            "h",
+            "被赋予时长的生命"
+          ],
+          [
+            "p",
+            "火柴只有通过消耗自身才能完成其功能：亮度与热度被释放的同时，其物质身体也同步走向消亡。陈惟蕊由此将火柴视作一个高度压缩的个体生命模型，将开始、经历、消耗与终止浓缩在一段可以被完整观察的短暂时间中。"
+          ],
+          [
+            "p",
+            "艺术家主动介入这一生命周期，决定火柴被点燃的时刻，并记录每一次燃烧的持续时间。计时使“时间”从抽象概念进入可被测量的物理尺度。燃尽后的火柴因此具有双重属性：既是材料，也是某段具体时间真实发生过的证据。"
+          ]
+        ],
+        "en": [
+          [
+            "p",
+            "Born in Shanghai in 1982, Chen centres his practice on the life cycles of materials, using combustion, measurement, preservation and recombination to make time materially perceptible. The matchstick entered his work partly through memories of everyday life in Shanghai during the 1980s. In his practice, however, this familiar object is treated as a finite life form: it can be activated, subjected to duration, consumed, recorded and preserved in another material state after burning."
+          ],
+          [
+            "h",
+            "A Life Given Duration"
+          ],
+          [
+            "p",
+            "A match fulfils its function only by consuming itself: brightness and heat are released precisely as its material body moves towards extinction. Chen consequently treats the match as a compressed model of individual life, condensing beginning, experience, expenditure and ending into a duration short enough to be observed in full."
+          ],
+          [
+            "p",
+            "The artist actively intervenes in this life cycle. Like a hand governing its rhythm, he determines the moment of ignition and records the duration of each burn."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "void-flame",
+      "date": "2025-11-03",
+      "title": {
+        "zh": "虚空之焰：《火柴计划—生命矩阵》中的存在哲学与东方玄思",
+        "en": "Flame of the Void: Existential Philosophy and Eastern Thought in Matchstick Project – Life Matrix"
+      },
+      "author": {
+        "zh": "惠书文",
+        "en": "Hui Shuwen"
+      },
+      "pub": {
+        "zh": "中国美术报 · 专题",
+        "en": "China Art Weekly · Features"
+      },
+      "cover": "assets/img/works/life-matrix-02.jpg",
+      "summary": {
+        "en": "Curator and critic Hui Shuwen reads Matchstick Project – Life Matrix and the Grey Zone paintings through Daoist, Buddhist and Western philosophy: the match as a compressed life, the grid as the individual within the collective, and emptiness as the ground from which meaning is lit."
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": "ourculture-2025",
+      "date": "2025-12-31",
+      "lang": "en",
+      "source": {
+        "zh": "Our Culture",
+        "en": "Our Culture"
+      },
+      "author": "Tabish Khan",
+      "title": {
+        "zh": "Ashes to ashes: Chen Werui's matches shine a light on spirituality and rebirth",
+        "en": "Ashes to ashes: Chen Werui's matches shine a light on spirituality and rebirth"
+      },
+      "url": "https://ourculturemag.com/2025/12/31/ashes-to-ashes-chen-weruis-matches-shine-a-light-on-spirituality-and-rebirth/"
+    },
+    {
+      "id": "culturalee-2025",
+      "date": "2025-12-30",
+      "lang": "en",
+      "source": {
+        "zh": "Culturalee",
+        "en": "Culturalee"
+      },
+      "author": "Lee Sharrock",
+      "title": {
+        "zh": "Art Review: From Ashes to Immortality – Chen Weirui's Matchstick Matrix at Ashes to Ashes, Asylum Chapel, London",
+        "en": "Art Review: From Ashes to Immortality – Chen Weirui's Matchstick Matrix at Ashes to Ashes, Asylum Chapel, London"
+      },
+      "url": "https://culturalee.art/art-review-from-ashes-to-immortality-chen-weiruis-matchstick-matrix-at-ashes-to-ashes-asylum-chapel-london/"
+    },
+    {
+      "id": "hwysjw-2025",
+      "date": "2025-11-07",
+      "lang": "zh",
+      "source": {
+        "zh": "hwysjw.com",
+        "en": "hwysjw.com"
+      },
+      "author": "",
+      "title": {
+        "zh": "媒体报道",
+        "en": "Media coverage (Chinese)"
+      },
+      "url": "http://www.hwysjw.com/a/hualang/meiti/2025/1107/3814.html"
+    },
+    {
+      "id": "china-art-weekly-2025",
+      "date": "2025-11-03",
+      "lang": "zh",
+      "source": {
+        "zh": "中国美术报",
+        "en": "China Art Weekly"
+      },
+      "author": "惠书文",
+      "title": {
+        "zh": "虚空之焰：《火柴计划—生命矩阵》中的存在哲学与东方玄思（专题版 15）",
+        "en": "Flame of the Void (Features, page 15)"
+      },
+      "image": "assets/img/press/china-art-weekly-2025-11-03.jpg",
+      "text": "void-flame"
+    },
+    {
+      "id": "peopleart",
+      "date": "",
+      "lang": "zh",
+      "source": {
+        "zh": "人民美术网",
+        "en": "peopleart.net"
+      },
+      "author": "",
+      "title": {
+        "zh": "媒体报道",
+        "en": "Media coverage (Chinese)"
+      },
+      "url": "http://www.peopleart.net/wap/news/2282.html"
+    }
+  ],
+  "hero": [
+    "rebirth-01",
+    "life-matrix-02",
+    "grey-zone-01",
+    "seeing-sermon",
+    "manufacturing-faith-2",
+    "108-signals"
+  ],
+  "currentShow": "2026-roar-mall-galleries",
+  "homeWorks": [
+    "rebirth-02",
+    "life-matrix-02",
+    "life-matrix-08",
+    "matchstick-manifesto-01",
+    "stones-could-speak",
+    "grey-zone-01",
+    "seeing-sermon",
+    "game-of-life-circle"
+  ]
+}

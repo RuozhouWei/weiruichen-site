@@ -1,0 +1,2075 @@
+{
+ "works": [
+  {
+   "slug": "grass-buddha-heads",
+   "cat": "photography",
+   "series": "",
+   "title": {
+    "zh": "草生佛头",
+    "en": "Grass-Grown Buddha Heads"
+   },
+   "year": "2016-2018",
+   "size": {
+    "zh": "44×60cm×12",
+    "en": "44 × 60 cm × 12"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/grass-buddha-heads.jpg",
+     "thumb": "assets/img/works/grass-buddha-heads-t.jpg",
+     "w": 1706,
+     "h": 1280,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-faith-no1",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 信仰1号",
+    "en": "Seeing Enlightenment — Faith No. 1"
+   },
+   "year": "2017",
+   "size": {
+    "zh": "40×60cm",
+    "en": "40 × 60 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-faith-no1.jpg",
+     "thumb": "assets/img/works/seeing-faith-no1-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-faith-maker",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 信仰制造者",
+    "en": "Seeing Enlightenment — The Faith Maker"
+   },
+   "year": "2017",
+   "size": {
+    "zh": "40×60cm",
+    "en": "40 × 60 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-faith-maker.jpg",
+     "thumb": "assets/img/works/seeing-faith-maker-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-magnetic-field",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 信仰的磁场",
+    "en": "Seeing Enlightenment — Magnetic Field of Faith"
+   },
+   "year": "2019",
+   "size": {
+    "zh": "60×90cm",
+    "en": "60 × 90 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-magnetic-field.jpg",
+     "thumb": "assets/img/works/seeing-magnetic-field-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-parts-of-faith",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 信仰的部件",
+    "en": "Seeing Enlightenment — Parts of Faith"
+   },
+   "year": "2018",
+   "size": {
+    "zh": "40×60cm",
+    "en": "40 × 60 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-parts-of-faith.jpg",
+     "thumb": "assets/img/works/seeing-parts-of-faith-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-solemnity",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 庄严",
+    "en": "Seeing Enlightenment — Solemnity"
+   },
+   "year": "2017",
+   "size": {
+    "zh": "40×60cm",
+    "en": "40 × 60 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-solemnity.jpg",
+     "thumb": "assets/img/works/seeing-solemnity-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-from-nothing",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 无中生有",
+    "en": "Seeing Enlightenment — Something from Nothing"
+   },
+   "year": "2018",
+   "size": {
+    "zh": "40×60cm",
+    "en": "40 × 60 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-from-nothing.jpg",
+     "thumb": "assets/img/works/seeing-from-nothing-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-wooden-form",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 木相",
+    "en": "Seeing Enlightenment — Wooden Form"
+   },
+   "year": "2018",
+   "size": {
+    "zh": "40×60cm",
+    "en": "40 × 60 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-wooden-form.jpg",
+     "thumb": "assets/img/works/seeing-wooden-form-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-living-buddha",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 生活佛",
+    "en": "Seeing Enlightenment — Living Buddha"
+   },
+   "year": "2019",
+   "size": {
+    "zh": "40×60cm",
+    "en": "40 × 60 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-living-buddha.jpg",
+     "thumb": "assets/img/works/seeing-living-buddha-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "seeing-sermon",
+   "cat": "photography",
+   "series": "seeing",
+   "title": {
+    "zh": "视悟系列 · 讲经",
+    "en": "Seeing Enlightenment — The Sermon"
+   },
+   "year": "2019",
+   "size": {
+    "zh": "40×60cm",
+    "en": "40 × 60 cm"
+   },
+   "medium": {
+    "zh": "艺术微喷",
+    "en": "archival pigment print"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/seeing-sermon.jpg",
+     "thumb": "assets/img/works/seeing-sermon-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "express-my-faith-02",
+   "cat": "mixed",
+   "series": "",
+   "title": {
+    "zh": "把我信仰快递给你-02",
+    "en": "Express My Faith to You – 02"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "98.5×179cm",
+    "en": "98.5 × 179 cm"
+   },
+   "medium": {
+    "zh": "防腐木、喷漆",
+    "en": "treated timber, spray paint"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/express-my-faith-02.jpg",
+     "thumb": "assets/img/works/express-my-faith-02-t.jpg",
+     "w": 1800,
+     "h": 1000,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "express-my-faith-03",
+   "cat": "mixed",
+   "series": "",
+   "title": {
+    "zh": "把我信仰快递给你-03",
+    "en": "Express My Faith to You – 03"
+   },
+   "year": "2021",
+   "size": {
+    "zh": "尺寸可变",
+    "en": "Dimensions variable"
+   },
+   "medium": {
+    "zh": "香樟木",
+    "en": "camphor wood"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/express-my-faith-03.jpg",
+     "thumb": "assets/img/works/express-my-faith-03-t.jpg",
+     "w": 1706,
+     "h": 978,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "game-of-life-triangle",
+   "cat": "mixed",
+   "series": "",
+   "title": {
+    "zh": "游戏人生-三角",
+    "en": "Game of Life – Triangle"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "50×50cm",
+    "en": "50 × 50 cm"
+   },
+   "medium": {
+    "zh": "木板、喷漆",
+    "en": "wood panel, spray paint"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/game-of-life-triangle.jpg",
+     "thumb": "assets/img/works/game-of-life-triangle-t.jpg",
+     "w": 1800,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "game-of-life-cross",
+   "cat": "mixed",
+   "series": "",
+   "title": {
+    "zh": "游戏人生-叉",
+    "en": "Game of Life – Cross"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "50×50cm",
+    "en": "50 × 50 cm"
+   },
+   "medium": {
+    "zh": "木板、喷漆",
+    "en": "wood panel, spray paint"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/game-of-life-cross.jpg",
+     "thumb": "assets/img/works/game-of-life-cross-t.jpg",
+     "w": 1800,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "game-of-life-circle",
+   "cat": "mixed",
+   "series": "",
+   "title": {
+    "zh": "游戏人生-圆",
+    "en": "Game of Life – Circle"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "50×50cm",
+    "en": "50 × 50 cm"
+   },
+   "medium": {
+    "zh": "木板、喷漆",
+    "en": "wood panel, spray paint"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/game-of-life-circle.jpg",
+     "thumb": "assets/img/works/game-of-life-circle-t.jpg",
+     "w": 1800,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "game-of-life-square",
+   "cat": "mixed",
+   "series": "",
+   "title": {
+    "zh": "游戏人生-方",
+    "en": "Game of Life – Square"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "50×50cm",
+    "en": "50 × 50 cm"
+   },
+   "medium": {
+    "zh": "木板、喷漆",
+    "en": "wood panel, spray paint"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/game-of-life-square.jpg",
+     "thumb": "assets/img/works/game-of-life-square-t.jpg",
+     "w": 1800,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "perspective",
+   "cat": "mixed",
+   "series": "",
+   "title": {
+    "zh": "视角",
+    "en": "Perspective"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "10×10cm、30×30cm、50×50cm",
+    "en": "10 × 10 cm, 30 × 30 cm, 50 × 50 cm"
+   },
+   "medium": {
+    "zh": "不锈钢喷漆",
+    "en": "spray-painted stainless steel"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/perspective.jpg",
+     "thumb": "assets/img/works/perspective-t.jpg",
+     "w": 1800,
+     "h": 1350,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "shanshui-01",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "山水-01",
+    "en": "Shanshui – 01"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "20×30cm",
+    "en": "20 × 30 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、麻布",
+    "en": "basswood, matches, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/shanshui-01.jpg",
+     "thumb": "assets/img/works/shanshui-01-t.jpg",
+     "w": 1800,
+     "h": 1439,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "matchstick-manifesto-01",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "火柴宣言No.1",
+    "en": "Matchstick Manifesto No. 1"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "50×90cm",
+    "en": "50 × 90 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、银盐相片、老相框、麻布",
+    "en": "basswood, matches, silver gelatin print, vintage frame, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/matchstick-manifesto-01.jpg",
+     "thumb": "assets/img/works/matchstick-manifesto-01-t.jpg",
+     "w": 1800,
+     "h": 1000,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "life-matrix-01",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "生命矩阵-01",
+    "en": "Life Matrix – 01"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "50×110cm",
+    "en": "50 × 110 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、银盐相片、老相框、麻布",
+    "en": "basswood, matches, silver gelatin print, vintage frame, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/life-matrix-01.jpg",
+     "thumb": "assets/img/works/life-matrix-01-t.jpg",
+     "w": 1800,
+     "h": 913,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "life-matrix-02",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "生命矩阵-02",
+    "en": "Life Matrix – 02"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "76×58cm",
+    "en": "76 × 58 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、麻布",
+    "en": "basswood, matches, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/life-matrix-02.jpg",
+     "thumb": "assets/img/works/life-matrix-02-t.jpg",
+     "w": 1361,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "life-matrix-03",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "生命矩阵-03",
+    "en": "Life Matrix – 03"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "76×58cm",
+    "en": "76 × 58 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、麻布",
+    "en": "basswood, matches, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/life-matrix-03.jpg",
+     "thumb": "assets/img/works/life-matrix-03-t.jpg",
+     "w": 1381,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "life-matrix-04",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "生命矩阵-04",
+    "en": "Life Matrix – 04"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "60×50cm",
+    "en": "60 × 50 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、麻布",
+    "en": "basswood, matches, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/life-matrix-04.jpg",
+     "thumb": "assets/img/works/life-matrix-04-t.jpg",
+     "w": 1504,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "life-matrix-05",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "生命矩阵-05",
+    "en": "Life Matrix – 05"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "60×50cm",
+    "en": "60 × 50 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、麻布",
+    "en": "basswood, matches, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/life-matrix-05.jpg",
+     "thumb": "assets/img/works/life-matrix-05-t.jpg",
+     "w": 1534,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "life-matrix-06",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "生命矩阵-06",
+    "en": "Life Matrix – 06"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "60×50cm",
+    "en": "60 × 50 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、麻布",
+    "en": "basswood, matches, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/life-matrix-06.jpg",
+     "thumb": "assets/img/works/life-matrix-06-t.jpg",
+     "w": 1509,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "life-matrix-08",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "生命矩阵-08",
+    "en": "Life Matrix – 08"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "65×75cm",
+    "en": "65 × 75 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、手工染布",
+    "en": "basswood, matches, hand-dyed cloth"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/life-matrix-08.jpg",
+     "thumb": "assets/img/works/life-matrix-08-t.jpg",
+     "w": 1800,
+     "h": 1558,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "life-matrix-09",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "生命矩阵-09",
+    "en": "Life Matrix – 09"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "65×75cm",
+    "en": "65 × 75 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、手工染布",
+    "en": "basswood, matches, hand-dyed cloth"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/life-matrix-09.jpg",
+     "thumb": "assets/img/works/life-matrix-09-t.jpg",
+     "w": 1800,
+     "h": 1540,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "rebirth-01",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "重生-01",
+    "en": "Rebirth – 01"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "70×60cm",
+    "en": "70 × 60 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、民国实木床饰板、艺术微喷、麻布",
+    "en": "basswood, matches, Republic-era carved bed panel, archival pigment print, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/rebirth-01.jpg",
+     "thumb": "assets/img/works/rebirth-01-t.jpg",
+     "w": 1524,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "rebirth-02",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "重生-02",
+    "en": "Rebirth – 02"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "70×60cm",
+    "en": "70 × 60 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、民国实木床饰板、艺术微喷、麻布",
+    "en": "basswood, matches, Republic-era carved bed panel, archival pigment print, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/rebirth-02.jpg",
+     "thumb": "assets/img/works/rebirth-02-t.jpg",
+     "w": 1540,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "rebirth-03",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "重生-03",
+    "en": "Rebirth – 03"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "70×60cm",
+    "en": "70 × 60 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、民国实木床饰板、艺术微喷、麻布",
+    "en": "basswood, matches, Republic-era carved bed panel, archival pigment print, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/rebirth-03.jpg",
+     "thumb": "assets/img/works/rebirth-03-t.jpg",
+     "w": 1537,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "rebirth-04",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "重生-04",
+    "en": "Rebirth – 04"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "60×70cm",
+    "en": "60 × 70 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、民国实木床饰板、艺术微喷、麻布",
+    "en": "basswood, matches, Republic-era carved bed panel, archival pigment print, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/rebirth-04.jpg",
+     "thumb": "assets/img/works/rebirth-04-t.jpg",
+     "w": 1800,
+     "h": 1556,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "rebirth-05",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "重生-05",
+    "en": "Rebirth – 05"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "60×70cm",
+    "en": "60 × 70 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、民国实木床饰板、艺术微喷、麻布",
+    "en": "basswood, matches, Republic-era carved bed panel, archival pigment print, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/rebirth-05.jpg",
+     "thumb": "assets/img/works/rebirth-05-t.jpg",
+     "w": 1800,
+     "h": 1547,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "rebirth-06",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "重生-06",
+    "en": "Rebirth – 06"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "40×50cm",
+    "en": "40 × 50 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、民国实木床饰板、艺术微喷、麻布料",
+    "en": "basswood, matches, Republic-era carved bed panel, archival pigment print, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/rebirth-06.jpg",
+     "thumb": "assets/img/works/rebirth-06-t.jpg",
+     "w": 1800,
+     "h": 1421,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "rebirth-07",
+   "cat": "mixed",
+   "series": "matchstick",
+   "title": {
+    "zh": "重生-07",
+    "en": "Rebirth – 07"
+   },
+   "year": "2026",
+   "size": {
+    "zh": "40×50cm",
+    "en": "40 × 50 cm"
+   },
+   "medium": {
+    "zh": "椴木、火柴、民国实木床饰板、艺术微喷、麻布",
+    "en": "basswood, matches, Republic-era carved bed panel, archival pigment print, linen"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/rebirth-07.jpg",
+     "thumb": "assets/img/works/rebirth-07-t.jpg",
+     "w": 1800,
+     "h": 1447,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "108-signals",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "108个信号",
+    "en": "108 Signals"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "33×33cm×108",
+    "en": "33 × 33 cm × 108"
+   },
+   "medium": {
+    "zh": "布面丙烯",
+    "en": "acrylic on canvas"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/108-signals.jpg",
+     "thumb": "assets/img/works/108-signals-t.jpg",
+     "w": 1800,
+     "h": 1184,
+     "detail": false
+    },
+    {
+     "src": "assets/img/works/108-signals-1.jpg",
+     "thumb": "assets/img/works/108-signals-1-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": true
+    },
+    {
+     "src": "assets/img/works/108-signals-2.jpg",
+     "thumb": "assets/img/works/108-signals-2-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": true
+    },
+    {
+     "src": "assets/img/works/108-signals-3.jpg",
+     "thumb": "assets/img/works/108-signals-3-t.jpg",
+     "w": 1800,
+     "h": 1558,
+     "detail": true
+    },
+    {
+     "src": "assets/img/works/108-signals-4.jpg",
+     "thumb": "assets/img/works/108-signals-4-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": true
+    },
+    {
+     "src": "assets/img/works/108-signals-5.jpg",
+     "thumb": "assets/img/works/108-signals-5-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": true
+    }
+   ]
+  },
+  {
+   "slug": "smile",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "Smile",
+    "en": "Smile"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "33×33cm×9",
+    "en": "33 × 33 cm × 9"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/smile.jpg",
+     "thumb": "assets/img/works/smile-t.jpg",
+     "w": 1800,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "samadhi-1",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "入定-1",
+    "en": "Samadhi – 1"
+   },
+   "year": "2024",
+   "size": {
+    "zh": "56×41cm",
+    "en": "56 × 41 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/samadhi-1.jpg",
+     "thumb": "assets/img/works/samadhi-1-t.jpg",
+     "w": 1280,
+     "h": 1649,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "samadhi-2",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "入定-2",
+    "en": "Samadhi – 2"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "56×41cm",
+    "en": "56 × 41 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/samadhi-2.jpg",
+     "thumb": "assets/img/works/samadhi-2-t.jpg",
+     "w": 1294,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "ordinary-flowers-1",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "凡花-1",
+    "en": "Ordinary Flowers – 1"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "56×73cm",
+    "en": "56 × 73 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/ordinary-flowers-1.jpg",
+     "thumb": "assets/img/works/ordinary-flowers-1-t.jpg",
+     "w": 1371,
+     "h": 1028,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "ordinary-flowers-2",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "凡花-2",
+    "en": "Ordinary Flowers – 2"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "56×73cm",
+    "en": "56 × 73 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/ordinary-flowers-2.jpg",
+     "thumb": "assets/img/works/ordinary-flowers-2-t.jpg",
+     "w": 1409,
+     "h": 1017,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "ordinary-flowers-3",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "凡花-3",
+    "en": "Ordinary Flowers – 3"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "42×80cm",
+    "en": "42 × 80 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/ordinary-flowers-3.jpg",
+     "thumb": "assets/img/works/ordinary-flowers-3-t.jpg",
+     "w": 1319,
+     "h": 645,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "manufacturing-faith-1",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "制造信仰-1",
+    "en": "Manufacturing Faith – 1"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "47×78.5cm",
+    "en": "47 × 78.5 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/manufacturing-faith-1.jpg",
+     "thumb": "assets/img/works/manufacturing-faith-1-t.jpg",
+     "w": 1276,
+     "h": 630,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "manufacturing-faith-2",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "制造信仰-2",
+    "en": "Manufacturing Faith – 2"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "66×98cm",
+    "en": "66 × 98 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/manufacturing-faith-2.jpg",
+     "thumb": "assets/img/works/manufacturing-faith-2-t.jpg",
+     "w": 1800,
+     "h": 1091,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "manufacturing-faith-4",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "制造信仰-4",
+    "en": "Manufacturing Faith – 4"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "40×50cm",
+    "en": "40 × 50 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/manufacturing-faith-4.jpg",
+     "thumb": "assets/img/works/manufacturing-faith-4-t.jpg",
+     "w": 1800,
+     "h": 1425,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "express-my-faith-04",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "把我信仰快递给你-4",
+    "en": "Express My Faith to You – 4"
+   },
+   "year": "2021",
+   "size": {
+    "zh": "138×68cm×2",
+    "en": "138 × 68 cm × 2"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/express-my-faith-04.jpg",
+     "thumb": "assets/img/works/express-my-faith-04-t.jpg",
+     "w": 1800,
+     "h": 1373,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "formless",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "无形",
+    "en": "Formless"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "68×43cm",
+    "en": "68 × 43 cm"
+   },
+   "medium": {
+    "zh": "土纸、油画",
+    "en": "handmade paper, oil"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/formless.jpg",
+     "thumb": "assets/img/works/formless-t.jpg",
+     "w": 1200,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "grey-zone-01",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "灰色地带-01",
+    "en": "Grey Zone – 01"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "150×150cm",
+    "en": "150 × 150 cm"
+   },
+   "medium": {
+    "zh": "布面丙烯",
+    "en": "acrylic on canvas"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/grey-zone-01.jpg",
+     "thumb": "assets/img/works/grey-zone-01-t.jpg",
+     "w": 1798,
+     "h": 1800,
+     "detail": false
+    },
+    {
+     "src": "assets/img/works/grey-zone-01-1.jpg",
+     "thumb": "assets/img/works/grey-zone-01-1-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": true
+    }
+   ]
+  },
+  {
+   "slug": "grey-zone-02",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "灰色地带-02",
+    "en": "Grey Zone – 02"
+   },
+   "year": "2016",
+   "size": {
+    "zh": "150×150cm",
+    "en": "150 × 150 cm"
+   },
+   "medium": {
+    "zh": "布面丙烯",
+    "en": "acrylic on canvas"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/grey-zone-02.jpg",
+     "thumb": "assets/img/works/grey-zone-02-t.jpg",
+     "w": 1799,
+     "h": 1800,
+     "detail": false
+    },
+    {
+     "src": "assets/img/works/grey-zone-02-1.jpg",
+     "thumb": "assets/img/works/grey-zone-02-1-t.jpg",
+     "w": 1800,
+     "h": 1200,
+     "detail": true
+    }
+   ]
+  },
+  {
+   "slug": "lifes-jokes-l",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "生活笑料L",
+    "en": "Life's Jokes (L)"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "138×68cm",
+    "en": "138 × 68 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/lifes-jokes-l.jpg",
+     "thumb": "assets/img/works/lifes-jokes-l-t.jpg",
+     "w": 533,
+     "h": 1301,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "lifes-jokes-r",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "生活笑料R",
+    "en": "Life's Jokes (R)"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "138×68cm",
+    "en": "138 × 68 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/lifes-jokes-r.jpg",
+     "thumb": "assets/img/works/lifes-jokes-r-t.jpg",
+     "w": 533,
+     "h": 1301,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "stones-could-speak",
+   "cat": "painting",
+   "series": "",
+   "title": {
+    "zh": "那一刻我相信石头会说话",
+    "en": "That Moment I Believed Stones Could Speak"
+   },
+   "year": "2023",
+   "size": {
+    "zh": "75×145cm",
+    "en": "75 × 145 cm"
+   },
+   "medium": {
+    "zh": "纸本水墨",
+    "en": "ink on paper"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/stones-could-speak.jpg",
+     "thumb": "assets/img/works/stones-could-speak-t.jpg",
+     "w": 1800,
+     "h": 828,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "matchstick-tales-01",
+   "cat": "painting",
+   "series": "matchstick",
+   "title": {
+    "zh": "火柴物语-01",
+    "en": "Matchstick Tales – 01"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "30×30cm",
+    "en": "30 × 30 cm"
+   },
+   "medium": {
+    "zh": "丙烯、水墨、炭笔",
+    "en": "acrylic, ink, charcoal"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/matchstick-tales-01.jpg",
+     "thumb": "assets/img/works/matchstick-tales-01-t.jpg",
+     "w": 1788,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "matchstick-tales-03",
+   "cat": "painting",
+   "series": "matchstick",
+   "title": {
+    "zh": "火柴物语-03",
+    "en": "Matchstick Tales – 03"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "30×30cm",
+    "en": "30 × 30 cm"
+   },
+   "medium": {
+    "zh": "丙烯、水墨、炭笔",
+    "en": "acrylic, ink, charcoal"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/matchstick-tales-03.jpg",
+     "thumb": "assets/img/works/matchstick-tales-03-t.jpg",
+     "w": 1786,
+     "h": 1800,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "matchstick-tales-04",
+   "cat": "painting",
+   "series": "matchstick",
+   "title": {
+    "zh": "火柴物语-04",
+    "en": "Matchstick Tales – 04"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "30×30cm",
+    "en": "30 × 30 cm"
+   },
+   "medium": {
+    "zh": "丙烯、水墨、炭笔",
+    "en": "acrylic, ink, charcoal"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/matchstick-tales-04.jpg",
+     "thumb": "assets/img/works/matchstick-tales-04-t.jpg",
+     "w": 1800,
+     "h": 1788,
+     "detail": false
+    }
+   ]
+  },
+  {
+   "slug": "matchstick-tales-05",
+   "cat": "painting",
+   "series": "matchstick",
+   "title": {
+    "zh": "火柴物语-05",
+    "en": "Matchstick Tales – 05"
+   },
+   "year": "2025",
+   "size": {
+    "zh": "30×30cm",
+    "en": "30 × 30 cm"
+   },
+   "medium": {
+    "zh": "丙烯、水墨、炭笔",
+    "en": "acrylic, ink, charcoal"
+   },
+   "images": [
+    {
+     "src": "assets/img/works/matchstick-tales-05.jpg",
+     "thumb": "assets/img/works/matchstick-tales-05-t.jpg",
+     "w": 1800,
+     "h": 1772,
+     "detail": false
+    }
+   ]
+  }
+ ],
+ "shows": {
+  "2016-express-my-faith": {
+   "images": [
+    {
+     "src": "assets/img/shows/2016-express-my-faith/1.jpg",
+     "w": 1067,
+     "h": 1600,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2016-express-my-faith/2.jpg",
+     "w": 1600,
+     "h": 573,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2016-express-my-faith/3.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2016-express-my-faith/4.jpg",
+     "w": 1200,
+     "h": 1600,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2016-express-my-faith/5.jpg",
+     "w": 1200,
+     "h": 1600,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2016-express-my-faith/6.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2016-express-my-faith/7.jpg",
+     "w": 1280,
+     "h": 960,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2016-express-my-faith/8.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2016-express-my-faith/cover-t.jpg"
+  },
+  "2021-formless-colourless": {
+   "images": [
+    {
+     "src": "assets/img/shows/2021-formless-colourless/1.jpg",
+     "w": 1493,
+     "h": 1600,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2021-formless-colourless/2.jpg",
+     "w": 1080,
+     "h": 1440,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2021-formless-colourless/3.jpg",
+     "w": 1440,
+     "h": 1080,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2021-formless-colourless/4.jpg",
+     "w": 735,
+     "h": 789,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2021-formless-colourless/5.jpg",
+     "w": 1280,
+     "h": 823,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2021-formless-colourless/6.jpg",
+     "w": 1440,
+     "h": 1080,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2021-formless-colourless/7.jpg",
+     "w": 1440,
+     "h": 1080,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2021-formless-colourless/8.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2021-formless-colourless/cover-t.jpg"
+  },
+  "2023-recording-faith": {
+   "images": [
+    {
+     "src": "assets/img/shows/2023-recording-faith/1.jpg",
+     "w": 1201,
+     "h": 1600,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/2.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/3.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/4.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/5.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/6.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/7.jpg",
+     "w": 1200,
+     "h": 1600,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/8.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/9.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/10.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/11.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2023-recording-faith/12.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2023-recording-faith/cover-t.jpg"
+  },
+  "2025-void": {
+   "images": [
+    {
+     "src": "assets/img/shows/2025-void/1.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-void/2.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2025-void/cover-t.jpg"
+  },
+  "2026-roar-mall-galleries": {
+   "images": [
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/1.jpg",
+     "w": 1080,
+     "h": 1350,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/2.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/3.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/4.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/5.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/6.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/7.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/8.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/9.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/10.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/11.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-roar-mall-galleries/12.jpg",
+     "w": 1600,
+     "h": 1280,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2026-roar-mall-galleries/cover-t.jpg"
+  },
+  "2026-corner-light": {
+   "images": [
+    {
+     "src": "assets/img/shows/2026-corner-light/1.jpg",
+     "w": 1067,
+     "h": 1600,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2026-corner-light/2.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-corner-light/3.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-corner-light/4.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-corner-light/5.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-corner-light/6.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-corner-light/7.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-corner-light/8.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2026-corner-light/9.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2026-corner-light/cover-t.jpg"
+  },
+  "2025-ashes-to-ashes": {
+   "images": [
+    {
+     "src": "assets/img/shows/2025-ashes-to-ashes/1.jpg",
+     "w": 1280,
+     "h": 1600,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2025-ashes-to-ashes/2.jpg",
+     "w": 1179,
+     "h": 1468,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-ashes-to-ashes/3.jpg",
+     "w": 941,
+     "h": 1217,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-ashes-to-ashes/4.jpg",
+     "w": 1575,
+     "h": 1600,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-ashes-to-ashes/5.jpg",
+     "w": 1246,
+     "h": 1600,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-ashes-to-ashes/6.jpg",
+     "w": 1200,
+     "h": 1600,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2025-ashes-to-ashes/cover-t.jpg"
+  },
+  "2025-shanghai-youth-art": {
+   "images": [
+    {
+     "src": "assets/img/shows/2025-shanghai-youth-art/1.jpg",
+     "w": 1072,
+     "h": 1600,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2025-shanghai-youth-art/2.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-shanghai-youth-art/3.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-shanghai-youth-art/4.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2025-shanghai-youth-art/cover-t.jpg"
+  },
+  "2025-chinese-gifts": {
+   "images": [
+    {
+     "src": "assets/img/shows/2025-chinese-gifts/1.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-chinese-gifts/2.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-chinese-gifts/3.jpg",
+     "w": 1200,
+     "h": 1600,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-chinese-gifts/4.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-chinese-gifts/5.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2025-chinese-gifts/6.jpg",
+     "w": 1600,
+     "h": 1200,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2025-chinese-gifts/cover-t.jpg"
+  },
+  "2024-fashion-dunhuang": {
+   "images": [
+    {
+     "src": "assets/img/shows/2024-fashion-dunhuang/1.jpg",
+     "w": 1140,
+     "h": 1600,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2024-fashion-dunhuang/2.jpg",
+     "w": 1066,
+     "h": 1600,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-fashion-dunhuang/3.jpg",
+     "w": 1066,
+     "h": 1600,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-fashion-dunhuang/4.jpg",
+     "w": 1600,
+     "h": 1066,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-fashion-dunhuang/5.jpg",
+     "w": 1600,
+     "h": 1066,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-fashion-dunhuang/6.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-fashion-dunhuang/7.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2024-fashion-dunhuang/cover-t.jpg"
+  },
+  "2024-mise-dunhuang": {
+   "images": [
+    {
+     "src": "assets/img/shows/2024-mise-dunhuang/1.jpg",
+     "w": 1280,
+     "h": 610,
+     "poster": true
+    },
+    {
+     "src": "assets/img/shows/2024-mise-dunhuang/2.jpg",
+     "w": 850,
+     "h": 566,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-mise-dunhuang/3.jpg",
+     "w": 1600,
+     "h": 1067,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-mise-dunhuang/4.jpg",
+     "w": 850,
+     "h": 566,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-mise-dunhuang/5.jpg",
+     "w": 850,
+     "h": 566,
+     "poster": false
+    },
+    {
+     "src": "assets/img/shows/2024-mise-dunhuang/6.jpg",
+     "w": 1600,
+     "h": 672,
+     "poster": false
+    }
+   ],
+   "cover": "assets/img/shows/2024-mise-dunhuang/cover-t.jpg"
+  }
+ }
+}
