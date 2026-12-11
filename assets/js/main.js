@@ -20,6 +20,22 @@
     if (b) setLang(b.dataset.setlang);
   });
 
+  /* ---------- light / dark ----------
+     Follows the device setting until the visitor flips the switch; their choice
+     is remembered ("wc-theme") and applied before paint by the inline <head> script. */
+  const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+  const themeBtn = document.querySelector(".theme-toggle");
+  const isDark = () => { const t = root.getAttribute("data-theme"); return t ? t === "dark" : darkMQ.matches; };
+  const syncTheme = () => themeBtn && themeBtn.setAttribute("aria-checked", String(isDark()));
+  syncTheme();
+  darkMQ.addEventListener("change", syncTheme);
+  themeBtn?.addEventListener("click", () => {
+    const t = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", t);
+    store.set("wc-theme", t);
+    syncTheme();
+  });
+
   /* ---------- header + phone menu ---------- */
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".nav-toggle");
