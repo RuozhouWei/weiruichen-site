@@ -133,7 +133,7 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
 <body>
   <a class="skip" href="#main">{u("skip")}</a>
   <header class="site-header">
-    <a class="logo" href="{p}index.html"><span class="logo-zh">陈惟蕊</span><span class="logo-en">CHEN WEIRUI</span></a>
+    <a class="logo" href="{p}index.html"><span class="logo-zh">陈惟蕊</span><span class="logo-en">Chen Weirui</span></a>
     <nav id="navigation" class="nav-links" aria-label="Primary">{nav}</nav>
     <div class="header-tools">
       <div class="lang" role="group" aria-label="Language 语言">
