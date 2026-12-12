@@ -244,7 +244,7 @@ def show_status(s, today):
 def wall_tile(w, d):
     im = w["images"][0]
     return f"""<a class="w-tile reveal" href="@/artworks/{e(w['slug'])}.html" style="--d:{d}ms">
-          <span class="w-ph"><img src="@/{e(im['thumb'])}" srcset="@/{e(im['thumb'])} 800w, @/{e(im['src'])} 1800w" sizes="(max-width:600px) 100vw, 34vw" width="{im['w']}" height="{im['h']}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" loading="lazy"></span>
+          <span class="w-ph"><img src="@/{e(im['thumb'])}" srcset="@/{e(im['thumb'])} 800w, @/{e(im['src'])} 1800w" sizes="(max-width:600px) 50vw, 34vw" width="{im['w']}" height="{im['h']}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" loading="lazy"></span>
           <span class="w-cap"><span class="wc-title">{B(w['title'])}, {e(w['year'])}</span><span class="wc-meta">{B(w['medium'])}<br>{B(w['size'])}</span></span>
         </a>"""
 
@@ -282,7 +282,15 @@ for w in wall_works:
     k = heights.index(min(heights))
     cols[k].append(w)
     heights[k] += w["images"][0]["h"] / w["images"][0]["w"] + 0.03
-wall_html = "".join('<div class="w-col">' + "".join(wall_tile(w, k * 120) for w in col) + "</div>" for k, col in enumerate(cols))
+# Phones get their own two-column wall. There each caption (title and year only) sits under its
+# photo (about a quarter of a column width tall), so every split of the works into two columns is tried and
+# the one whose columns end closest in height wins; works keep their list order in each column.
+ratio = lambda w: w["images"][0]["h"] / w["images"][0]["w"] + 0.25
+best = min(range(1 << len(wall_works)), key=lambda m: abs(sum(ratio(w) * (1 if m >> i & 1 else -1) for i, w in enumerate(wall_works))))
+cols2 = [[w for i, w in enumerate(wall_works) if not best >> i & 1], [w for i, w in enumerate(wall_works) if best >> i & 1]]
+wall_cols = lambda cs: "".join('<div class="w-col">' + "".join(wall_tile(w, k * 120) for w in col) + "</div>" for k, col in enumerate(cs))
+wall_html = wall_cols(cols)
+wall2_html = wall_cols(cols2)
 
 pages["index.html"] = ("", None, f"""
     <section class="hero" aria-roledescription="carousel" aria-label="{e(UI['zh']['featured'])} / {e(UI['en']['featured'])}">
@@ -295,11 +303,14 @@ pages["index.html"] = ("", None, f"""
         <div class="dots">{"".join(f'<button type="button" aria-label="{i + 1}"></button>' for i in range(len(hero)))}</div>
       </div>
       <div class="hero-bar">
-        <div class="hero-caps" aria-live="polite">{"".join(f'<p class="hero-cap"{"" if i == 0 else " hidden"}><strong>{B(w["title"])}</strong>, {e(w["year"])} · {B(w["size"])}</p>' for i, w in enumerate(hero))}</div>
+        <div class="hero-caps" aria-live="polite">{"".join(f'<p class="hero-cap"{"" if i == 0 else " hidden"}><strong>{B(w["title"])}, {e(w["year"])}</strong><span>{B(w["medium"])}</span><span>{B(w["size"])}</span></p>' for i, w in enumerate(hero))}</div>
       </div>
     </section>
-    <section class="wall" aria-label="{e(UI['zh']['works'])} / {e(UI['en']['works'])}">
+    <section class="wall wall-3" aria-label="{e(UI['zh']['works'])} / {e(UI['en']['works'])}">
       {wall_html}
+    </section>
+    <section class="wall wall-2" aria-label="{e(UI['zh']['works'])} / {e(UI['en']['works'])}">
+      {wall2_html}
     </section>
     <nav class="wall-more" aria-label="More">
       <a class="more" href="@/portfolio.html">{u("viewAllWorks")} →</a>
