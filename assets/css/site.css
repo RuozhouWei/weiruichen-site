@@ -166,11 +166,11 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 }
 .w-tile:hover .w-cap,.w-tile:focus-visible .w-cap{opacity:1}
 /* exhibitions strip: one line per show: photo, then status / title / place and dates, then an arrow.
-   A thin rule above the section separates it from the works wall. */
-.show-strip{max-width:var(--max);margin:0 auto;padding:clamp(40px,5vw,64px) var(--pad) clamp(56px,7vw,104px);border-top:1px solid var(--line)}
-.ss-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+   No rules: rows are separated by space only. */
+.show-strip{max-width:var(--max);margin:0 auto;padding:clamp(40px,5vw,64px) var(--pad) clamp(56px,7vw,104px)}
+.ss-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px}
 .ss-head h2{margin:0;font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.show-line{display:grid;grid-template-columns:clamp(120px,18vw,220px) minmax(0,1fr) auto;align-items:center;gap:16px clamp(20px,3vw,40px);padding:20px 0;border-bottom:1px solid var(--line);color:inherit}
+.show-line{display:grid;grid-template-columns:clamp(120px,18vw,220px) minmax(0,1fr) auto;align-items:center;gap:16px clamp(20px,3vw,40px);padding:20px 0;color:inherit}
 .sl-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--mat)}
 .sl-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.25s ease-out}
 .show-line:hover .sl-ph img{transform:scale(1.04)}
