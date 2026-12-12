@@ -68,7 +68,13 @@
       "viewImage": "查看大图",
       "featured": "精选作品",
       "skip": "跳到正文",
-      "excerpt": "节选"
+      "excerpt": "节选",
+      "onView": "展览中",
+      "upcoming": "即将开幕",
+      "recent": "近期展览",
+      "opensIn": "{n} 天后开幕",
+      "closesIn": "还有 {n} 天闭幕",
+      "lastDay": "今天是最后一天"
     },
     "en": {
       "home": "Home",
@@ -128,7 +134,13 @@
       "viewImage": "View larger",
       "featured": "Featured works",
       "skip": "Skip to content",
-      "excerpt": "Excerpt"
+      "excerpt": "Excerpt",
+      "onView": "Now on view",
+      "upcoming": "Opening soon",
+      "recent": "Recent exhibition",
+      "opensIn": "Opens in {n} days",
+      "closesIn": "Closes in {n} days",
+      "lastDay": "Last day"
     }
   },
   "tagline": {
@@ -175,6 +187,8 @@
         "zh": "2026.08.24 – 08.29",
         "en": "24 – 29 August 2026"
       },
+      "start": "2026-08-24",
+      "end": "2026-08-29",
       "text": {
         "zh": "作为 SWANFALL 2026 年度展览 ROAR 中的独立策展单元，「归尘」呈现陈惟蕊「火柴计划 - 重生」系列中的七件作品。如果 ROAR 指向强度被释放的瞬间，「归尘」则将视线转向强度消退之后仍然存在的部分。",
         "en": "Presented as a solo programme of ROAR, SWANFALL Annual Exhibition 2026, Flames to Dust brings together seven works from Chen Weirui's Matchstick Project – Rebirth series. If ROAR suggests a moment of released intensity, Flames to Dust turns towards what remains after that intensity has passed."

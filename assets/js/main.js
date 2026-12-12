@@ -53,6 +53,25 @@
   }), { rootMargin: "0px 0px -6% 0px" }) : null;
   document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
 
+  /* ---------- exhibition wall label (home) ----------
+     The build writes the status for its own date; this refreshes it for the visitor's date:
+     before "start" → opening soon + "opens in n days", start…end → now on view + "closes in
+     n days" ("last day" on the end date), after → recent exhibition. Dates are whole days in the visitor's time zone. */
+  const wl = document.querySelector(".w-label[data-start][data-end]");
+  if (wl && wl.dataset.start && wl.dataset.end) {
+    const day = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    const start = day(wl.dataset.start), end = day(wl.dataset.end), D = 864e5;
+    let [st, n, tpl] = today < start ? ["soon", Math.round((start - today) / D), "opensIn"]
+      : today <= end ? ["now", Math.round((end - today) / D), ""] : ["recent", 0, ""];
+    if (st === "now") tpl = n ? "closesIn" : "lastDay";
+    wl.dataset.status = st;
+    wl.querySelectorAll("[data-s]").forEach((s) => { s.hidden = s.dataset.s !== st; });
+    const c = wl.querySelector(".wl-count");
+    c.hidden = !tpl;
+    if (tpl) c.innerHTML = ["zh", "en"].map((l) => `<span class="${l}">${wl.getAttribute(`data-${tpl.toLowerCase()}-${l}`).replace("{n}", n)}</span>`).join("");
+  }
+
   /* ---------- filters (portfolio / exhibitions) ---------- */
   const box = document.querySelector("[data-filterable]");
   if (box) {

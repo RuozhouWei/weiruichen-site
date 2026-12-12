@@ -11,6 +11,7 @@ Each page carries both languages: elements with class "zh" / "en"; the 中/EN
 switch (assets/js/main.js) shows one set. Search engines see both.
 """
 import json, re
+from datetime import date as date_cls
 from html import escape
 from pathlib import Path
 
@@ -88,7 +89,7 @@ NAV = [("about", "about.html"), ("works", "portfolio.html"), ("exhibitions", "ex
 def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-01.jpg"):
     depth = path.count("/")
     p = "../" * depth
-    body = body.replace('="@/', f'="{p}')  # @/ = site root
+    body = body.replace('="@/', f'="{p}').replace(", @/", f", {p}")  # @/ = site root (also later srcset entries)
     tz = (L(title, "zh") + " | " if title else "") + "陈惟蕊 Chen Weirui"
     te = (L(title, "en") + " | " if title else "") + "Chen Weirui 陈惟蕊"
     desc = desc or {"zh": "陈惟蕊（Chen Weirui）艺术家官方网站：作品、展览、简历、艺评与新闻。",
@@ -221,31 +222,78 @@ cm = cur and M["shows"].get(cur["slug"])
 cur_img = cm and next((i for i in cm["images"] if not i["poster"]), cm["images"][0])
 texts_sorted = sorted(S["texts"], key=lambda t: t["date"], reverse=True)
 news_sorted = sorted([n for n in S["news"] if n["date"]], key=lambda n: n["date"], reverse=True)
+# Version B home: a three-column "wall" of featured works (site.json "hero" then "homeWorks",
+# de-duplicated) that float in as they scroll into view, Dingyi-style. The current show sits
+# in the wall as a gallery wall label at the top of the middle column; its status line
+# (recent / now on view / opening soon + countdown) is set at build time and refreshed live
+# in main.js from the show's "start"/"end" dates.
+wall_works = list({s: WORK[s] for s in S["hero"] + S["homeWorks"] if s in WORK}.values())
+
+
+def show_status(s, today):
+    if not (s.get("start") and s.get("end")):
+        return "recent", None
+    start, end = date_cls.fromisoformat(s["start"]), date_cls.fromisoformat(s["end"])
+    if today < start:
+        return "soon", (start - today).days
+    if today <= end:
+        return "now", (end - today).days  # 0 = last day
+    return "recent", None
+
+
+def wall_tile(w, d):
+    im = w["images"][0]
+    return f"""<a class="w-tile reveal" href="@/artworks/{e(w['slug'])}.html" style="--d:{d}ms">
+          <span class="w-ph"><img src="@/{e(im['thumb'])}" srcset="@/{e(im['thumb'])} 800w, @/{e(im['src'])} 1800w" sizes="(max-width:600px) 100vw, 34vw" width="{im['w']}" height="{im['h']}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" loading="lazy"></span>
+          <span class="w-cap"><span>{B(w['title'])}</span><span>{e(w['year'])}</span></span>
+        </a>"""
+
+
+def wall_label(s, img):
+    st, n = show_status(s, date_cls.today())
+    tpl = " ".join(f'data-{k}-{l}="{e(UI[l][k])}"' for k in ("opensIn", "closesIn", "lastDay") for l in ("zh", "en"))
+    states = "".join(f'<span data-s="{k}"{"" if k == st else " hidden"}>{u(key)}</span>'
+                     for k, key in (("recent", "recent"), ("now", "onView"), ("soon", "upcoming")))
+    count = ""
+    if n is not None:
+        key = "opensIn" if st == "soon" else ("closesIn" if n else "lastDay")
+        count = B({l: UI[l][key].replace("{n}", str(n)) for l in ("zh", "en")})
+    return f"""<aside class="w-label reveal" data-status="{st}" data-start="{e(s.get('start', ''))}" data-end="{e(s.get('end', ''))}" {tpl} style="--d:120ms">
+          <a href="@/exhibitions/{e(s['slug'])}.html">
+            {f'<span class="w-ph"><img src="@/{e(img["src"])}" width="{img["w"]}" height="{img["h"]}" alt="" loading="lazy"></span>' if img else ""}
+            <span class="wl-body">
+              <span class="wl-status"><i class="wl-dot" aria-hidden="true"></i>{states}<span class="wl-count"{"" if count else " hidden"}>{count}</span></span>
+              <span class="wl-title">{B(s['title'])}</span>
+              <span class="wl-meta">{place(s)}{"<br>" + B(s["dates"]) if s.get("dates") else ""}</span>
+              <span class="more">{u("viewShow")} →</span>
+            </span>
+          </a>
+        </aside>"""
+
+
+# Balance the three columns: each work goes to the currently shortest column (by image
+# height at equal width); the wall label reserves the top of the middle column.
+cols, heights = [[], [], []], [0.0, 1.35 if cur else 0.0, 0.0]
+for w in wall_works:
+    k = heights.index(min(heights))
+    cols[k].append(w)
+    heights[k] += w["images"][0]["h"] / w["images"][0]["w"] + 0.03
+first = wall_works[0]["slug"] if wall_works else ""
+wall_html = "".join(
+    '<div class="w-col">'
+    + (wall_label(cur, cur_img) if k == 1 and cur else "")
+    + "".join(wall_tile(w, k * 120).replace('class="w-tile', 'class="w-tile w-first' if w["slug"] == first else 'class="w-tile', 1) for w in col)
+    + "</div>"
+    for k, col in enumerate(cols))
+
 pages["index.html"] = ("", None, f"""
-    <section class="hero" aria-roledescription="carousel" aria-label="{e(UI['zh']['featured'])} / {e(UI['en']['featured'])}">
-      <div class="track" tabindex="0">{"".join(f'''
-        <figure class="slide" aria-label="{i + 1} / {len(hero)}"><a href="@/artworks/{e(w['slug'])}.html"><img src="@/{e(w['images'][0]['src'])}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" {'loading="lazy"' if i else 'fetchpriority="high"'}></a></figure>''' for i, w in enumerate(hero))}
-      </div>
-      <div class="hero-bar">
-        <div class="hero-caps" aria-live="polite">{"".join(f'<p class="hero-cap"{"" if i == 0 else " hidden"}><strong>{B(w["title"])}</strong>, {e(w["year"])} · {B(w["size"])}</p>' for i, w in enumerate(hero))}</div>
-        <div class="dots">{"".join(f'<button type="button" aria-label="{i + 1}"></button>' for i in range(len(hero)))}</div>
-        <div class="hero-ctl"><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button></div>
-      </div>
+    <section class="wall" aria-label="{e(UI['zh']['featured'])} / {e(UI['en']['featured'])}">
+      {wall_html}
     </section>
-    <section class="band"><div class="wrap">
-      <div class="page-head"><h2 class="sec-title">{u("works")}</h2><a class="more" href="@/portfolio.html">{u("viewAll")} →</a></div>
-      <div class="grid">{"".join(card(WORK[s], i) for i, s in enumerate(S["homeWorks"]) if s in WORK)}</div>
-    </div></section>
-    <section class="band tight"><div class="wrap">
-      <div class="page-head"><h2 class="sec-title">{u("exhibitions")}</h2><a class="more" href="@/exhibitions.html">{u("viewAll")} →</a></div>
-      {f'''<div class="feature reveal">
-        <figure><a href="@/exhibitions/{e(cur["slug"])}.html"><img src="@/{e(cur_img["src"])}" alt="" loading="lazy"></a></figure>
-        <div><p class="kicker">{u(cur["type"])} · {e(cur["year"])}</p><h3 class="feature-title">{B(cur["title"])}</h3>
-          <p class="mute">{place(cur)}{"<br>" + B(cur["dates"]) if cur.get("dates") else ""}</p>
-          <a class="more" href="@/exhibitions/{e(cur["slug"])}.html">{u("viewShow")} →</a></div>
-      </div>''' if cur and cur_img else ""}
-      <div class="list after-lg">{"".join(show_row(x) for x in [x for x in SHOWS if x.get("slug") and x["slug"] != S["currentShow"] and M["shows"].get(x["slug"], {}).get("images")][:5])}</div>
-    </div></section>""")
+    <nav class="wall-more" aria-label="More">
+      <a class="more" href="@/portfolio.html">{u("works")} · {u("viewAll")} →</a>
+      <a class="more" href="@/exhibitions.html">{u("exhibitions")} · {u("viewAll")} →</a>
+    </nav>""")
 
 # about
 c = S["contact"]
