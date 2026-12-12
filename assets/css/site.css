@@ -16,7 +16,9 @@
   --accent:var(--ink);
   --head:62px;
   --max:1240px;
-  --pad:max(5vw,18px);
+  /* side margin: 5vw up to a 1400px window, then grows faster so big screens get more breathing room
+     (1600px → 100px, 1920px → 148px, 2560px → 244px) */
+  --pad:max(5vw,18px,15vw - 140px);
   --sans:"Inter Tight","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
@@ -167,7 +169,7 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .w-tile:hover .w-cap,.w-tile:focus-visible .w-cap{opacity:1}
 /* exhibitions strip: one line per show: photo, then status / title / place and dates, then an arrow.
    No rules: rows are separated by space only. */
-.show-strip{max-width:var(--max);margin:0 auto;padding:clamp(40px,5vw,64px) var(--pad) clamp(56px,7vw,104px)}
+.show-strip{padding:clamp(40px,5vw,64px) var(--pad) clamp(56px,7vw,104px)}
 .ss-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px}
 .ss-head h2{margin:0;font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .show-line{display:grid;grid-template-columns:clamp(120px,18vw,220px) minmax(0,1fr) auto;align-items:center;gap:16px clamp(20px,3vw,40px);padding:20px 0;color:inherit}
