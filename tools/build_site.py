@@ -258,10 +258,16 @@ def show_line(s):
     if n is not None:
         key = "opensIn" if st == "soon" else ("closesIn" if n else "lastDay")
         count = B({l: UI[l][key].replace("{n}", str(n)) for l in ("zh", "en")})
+    sm = M["shows"].get(s["slug"])
+    img = sm and sm["images"] and next((i for i in sm["images"] if not i["poster"]), sm["images"][0])
+    ph = f'<span class="sl-ph"><img src="@/{e(img.get("thumb") or img["src"])}" alt="" loading="lazy"></span>' if img else '<span class="sl-ph"></span>'
     return f"""<a class="show-line" href="@/exhibitions/{e(s['slug'])}.html" data-status="{st}" data-start="{e(s.get('start', ''))}" data-end="{e(s.get('end', ''))}" {tpl}>
-          <span class="wl-status"><i class="wl-dot" aria-hidden="true"></i>{states}<span class="wl-count"{"" if count else " hidden"}>{count}</span></span>
+          {ph}
+          <span class="sl-text">
+          <span class="wl-status">{states}<span class="wl-count"{"" if count else " hidden"}>{count}</span></span>
           <span class="sl-title">{B(s['title'])}</span>
-          <span class="sl-meta">{place(s)}{" · " + B(s["dates"]) if s.get("dates") else ""}</span>
+          <span class="sl-meta">{place(s)}{"<br>" + B(s["dates"]) if s.get("dates") else ""}</span>
+          </span>
           <span class="sl-go" aria-hidden="true">→</span>
         </a>"""
 
@@ -296,7 +302,7 @@ pages["index.html"] = ("", None, f"""
       {wall_html}
     </section>
     <nav class="wall-more" aria-label="More">
-      <a class="more" href="@/portfolio.html">{u("works")} · {u("viewAll")} →</a>
+      <a class="more" href="@/portfolio.html">{u("viewAllWorks")} →</a>
     </nav>
     {f'''<section class="show-strip" aria-label="{e(UI['zh']['exhibitions'])} / {e(UI['en']['exhibitions'])}">
       <div class="ss-head"><h2>{u("exhibitions")}</h2><a class="more" href="@/exhibitions.html">{u("viewAll")} →</a></div>

@@ -14,7 +14,7 @@
   --line:#e7e5e1;
   --mat:#f4f3f0;
   --accent:var(--ink);
-  --head:56px;
+  --head:62px;
   --max:1240px;
   --pad:max(5vw,18px);
   --sans:"Inter Tight","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
@@ -39,20 +39,17 @@ html[data-lang=zh] .en,html[data-lang=en] .zh{display:none!important}
 /* ---------- header ---------- */
 /* Quiet text bar: name left, small sentence-case links right, no rule; links fade to grey on hover. */
 .site-header{position:fixed;inset:0 0 auto;height:var(--head);z-index:40;display:flex;align-items:center;gap:16px;padding:0 var(--pad);background:var(--bg)}
-.logo{display:flex;align-items:baseline;gap:8px;margin-right:auto;white-space:nowrap;font-size:16px;font-weight:400;letter-spacing:-.01em}
+.logo{display:flex;align-items:baseline;gap:8px;margin-right:auto;white-space:nowrap;font-size:17px;font-weight:400;letter-spacing:-.01em}
 .logo-zh{letter-spacing:.04em}
-/* every link gets the same width (the widest word), so each item starts the same distance after the one before */
-.nav-links{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px}
-/* zh and en share one grid cell, so a link keeps its width and place when the language switches */
-.nav-links a{display:inline-grid;justify-items:start}
-.nav-links a>span{grid-area:1/1}
-html[data-lang=zh] .nav-links a>.en,html[data-lang=en] .nav-links a>.zh{display:inline!important;visibility:hidden}
-.nav-links a,.lang button{font-size:15px;letter-spacing:.04em;padding:8px 0;text-decoration:underline 1px transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+/* the menu has a fixed width: first item starts and last item ends at the same place in both
+   languages, and the gaps between words are all equal */
+.nav-links{display:flex;justify-content:space-between;width:420px}
+.nav-links a,.lang button{font-size:16px;letter-spacing:.04em;padding:8px 0;text-decoration:underline 1px transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
 /* hover: thin underline in the text colour (no grey fade) */
 .nav-links a:hover,.lang button:hover{text-decoration-color:currentColor}
 .nav-links a:hover{color:var(--ink)}
-.header-tools{display:flex;align-items:center;gap:16px}
-.lang{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:15px}
+.header-tools{display:flex;align-items:center;gap:16px;margin-left:clamp(24px,3vw,40px)}
+.lang{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:16px}
 .lang button{min-width:20px;min-height:40px;color:var(--mute)}
 .lang button[aria-pressed=true]{color:var(--ink)}
 /* phone menu icon: two short lines (=) that cross into an × when open */
@@ -65,7 +62,7 @@ body.menu-open .nav-toggle span:nth-child(2){transform:translateY(-3px) rotate(-
 @media (max-width:860px){
   .nav-toggle{display:block}
   .header-tools{gap:12px}
-  .nav-links{position:fixed;inset:var(--head) 0 0;background:var(--bg);display:flex;flex-direction:column;gap:0;padding:24px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
+  .nav-links{width:auto;position:fixed;inset:var(--head) 0 0;background:var(--bg);display:flex;flex-direction:column;gap:0;padding:24px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
   .nav-links a{font-size:22px;letter-spacing:-.01em;padding:14px 0;border-bottom:1px solid var(--line)}
   .nav-links a[aria-current=page]{color:var(--ink);font-weight:500}
   body.menu-open .nav-links{opacity:1;visibility:visible;transform:none}
@@ -168,25 +165,28 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
   .w-tile{background:none}
 }
 .w-tile:hover .w-cap,.w-tile:focus-visible .w-cap{opacity:1}
-/* exhibitions strip: one slim line per show (status · title · place and dates · arrow) */
-.show-strip{max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(48px,6vw,88px)}
-.ss-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+/* exhibitions strip: one line per show: photo, then status / title / place and dates, then an arrow.
+   A thin rule above the section separates it from the works wall. */
+.show-strip{max-width:var(--max);margin:0 auto;padding:clamp(40px,5vw,64px) var(--pad) clamp(56px,7vw,104px);border-top:1px solid var(--line)}
+.ss-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .ss-head h2{margin:0;font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.show-line{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,2.4fr) minmax(0,1.6fr) auto;align-items:baseline;gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line);color:inherit}
+.show-line{display:grid;grid-template-columns:clamp(120px,18vw,220px) minmax(0,1fr) auto;align-items:center;gap:16px clamp(20px,3vw,40px);padding:20px 0;border-bottom:1px solid var(--line);color:inherit}
+.sl-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--mat)}
+.sl-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.25s ease-out}
+.show-line:hover .sl-ph img{transform:scale(1.04)}
+.sl-text{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .show-line:hover .sl-title{text-decoration:underline 1px;text-underline-offset:4px}
-.sl-title{font-size:16px;line-height:1.4}
-.sl-meta{font-size:13px;color:var(--mute)}
+.sl-title{font-size:clamp(17px,1.6vw,20px);line-height:1.35}
+.sl-meta{font-size:13px;line-height:1.55;color:var(--mute)}
 .sl-go{color:var(--mute);transition:transform .25s}
 .show-line:hover .sl-go{transform:translateX(4px);color:var(--ink)}
-.wl-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wl-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .wl-count{color:var(--ink)}
-.wl-count::before{content:"·";margin-right:8px;color:var(--mute)}
-.wl-dot{width:7px;height:7px;border-radius:50%;background:var(--mute)}
-.show-line[data-status=now] .wl-dot{background:#3f9b5a;animation:wl-pulse 2s ease-out infinite}
-.show-line[data-status=soon] .wl-dot{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
-@keyframes wl-pulse{0%{box-shadow:0 0 0 0 rgb(63 155 90/.55)}80%,100%{box-shadow:0 0 0 8px rgb(63 155 90/0)}}
-.wall-more{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 40px;padding:clamp(40px,5vw,72px) var(--pad)}
-@media (prefers-reduced-motion:reduce){.wall .reveal{transform:none;transition:opacity .4s}.show-line[data-status=now] .wl-dot{animation:none}}
+.show-line[data-status=now] .wl-status>[data-s]{color:#3f9b5a}
+/* "View all works": larger than the other links, with room above and below */
+.wall-more{display:flex;justify-content:center;padding:clamp(64px,8vw,120px) var(--pad)}
+.wall-more .more{font-size:clamp(17px,1.5vw,20px);letter-spacing:.02em;gap:12px;padding-bottom:4px}
+@media (prefers-reduced-motion:reduce){.wall .reveal{transform:none;transition:opacity .4s}}
 
 /* ---------- works ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:4px 22px}
@@ -290,9 +290,7 @@ html:lang(zh-CN) .essay p{text-align:justify}
   /* wall: one column */
   .wall{display:flex;flex-direction:column;align-items:stretch}
   .w-col{display:contents}
-  .show-line{grid-template-columns:minmax(0,1fr) auto}
-  .show-line>:not(.sl-go){grid-column:1}
-  .sl-go{grid-column:2;grid-row:1/4;align-self:center}
+  .show-line{grid-template-columns:96px minmax(0,1fr) auto;gap:14px}
   .wall .reveal{--d:0ms}
   .cols{grid-template-columns:minmax(0,1fr)}
   .slide{height:62vh}
