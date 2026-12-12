@@ -28,3 +28,27 @@ Then run: `python3 tools/build_site.py` (rewrites every .html and sitemap.xml).
 Add the folder under `2.展览/个展` or `群展`, map it in `SHOWS` in `build_media.py`, re-run it, add an entry with the same `slug` to `shows` in `content/site.json`, then rebuild.
 
 Styling is all in `assets/css/site.css`; behaviour (language, menu, slideshow, lightbox, filters) in `assets/js/main.js`.
+
+## Before publishing
+
+### Footer: required
+- [ ] **Contact details**: fill in `contact` in `content/site.json` (`email`, `instagram`, `wechat`). All three are empty, so the site currently offers no way to get in touch. The footer and About page pick them up automatically. Prefer a studio address on the domain (e.g. `studio@weiruichenstudio.com`). WeChat is shown on the About page only; for Chinese visitors consider a WeChat ID or QR code in the footer too.
+- [ ] **Image copyright line**: make "All rights reserved" explicit, e.g. "All images © Chen Weirui. Reproduction without permission is prohibited. / 本网站所有图片版权归陈惟蕊所有，未经许可不得转载".
+- [ ] **Photo credits**: credit the photographers of installation views and artwork photos (footer or exhibition pages); often a contractual requirement.
+
+### Footer: depends on hosting and audience
+- [ ] **ICP备案号**: legally required, with a link to beian.miit.gov.cn, *only* if hosted on servers in mainland China. Not needed when hosted abroad (Cloudflare Pages, Netlify), though loading in China may then be slow or unreliable. Decide before launch.
+- [ ] **Privacy notice**: the site has no cookies or analytics, but every page loads Google Fonts, which sends visitors' IP addresses to Google. For EU/UK visitors add a short privacy link, or self-host the fonts to remove the issue. Adding analytics later needs a privacy policy and possibly a cookie banner.
+- [ ] **Impressum**: only if the studio is based in Germany or Austria.
+
+### Footer: nice to have
+- [ ] Other channels common for Chinese artists: Xiaohongshu (小红书), Weibo, WeChat official account.
+- [ ] Representation and enquiries: "For enquiries about works, contact…", or the representing gallery.
+- [ ] Newsletter signup for exhibition announcements (needs an external service such as Mailchimp or Buttondown).
+- [ ] Site credit ("Website by …").
+
+### Elsewhere on the site
+- [ ] **Favicon**: there is none yet; browsers show a blank tab icon.
+- [ ] **Remove the `claude:search` meta tag** from the home page (set in `page()` in `tools/build_site.py`); it looks like a leftover from building the template.
+- [ ] **404 page**: add a `404.html` ("page not found"); most hosts serve it automatically.
+- [ ] **Domain**: canonical links and `sitemap.xml` use `domain` from `content/site.json` (`https://weiruichenstudio.com/`); `robots.txt` has the same domain typed in by hand. Confirm it is the final domain and is registered and pointed at the host, and update both places if it changes.
