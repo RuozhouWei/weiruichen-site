@@ -154,12 +154,15 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .w-tile,.w-label{display:block;position:relative;overflow:hidden;background:var(--mat)}
 .w-ph{display:block;overflow:hidden}
 .w-ph img{display:block;width:100%;height:auto;transition:transform 1.25s ease-out}
-.w-tile:hover img,.w-label a:hover img{transform:scale(1.04)}
+.w-tile:hover img{transform:scale(1.04)}
 .wall .reveal{transform:translateY(48px);transition:opacity 1s ease,transform 1s ease;transition-delay:var(--d,0ms)}
 .wall .reveal.in{transform:none}
 .w-cap{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:12px;padding:32px 14px 12px;font-size:13px;line-height:1.4;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.45));opacity:0;transition:opacity .3s}
 .w-tile:hover .w-cap,.w-tile:focus-visible .w-cap{opacity:1}
 .w-label a,.w-label a:hover{display:block;color:inherit}
+/* the label zooms as one piece (photo + text), same speed and scale as the work tiles */
+.w-label a{transition:transform 1.25s ease-out}
+.w-label a:hover{transform:scale(1.04)}
 .wl-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(18px,2vw,28px)}
 .wl-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .wl-count{color:var(--ink)}
