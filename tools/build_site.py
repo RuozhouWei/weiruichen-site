@@ -113,7 +113,7 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(tz)}</title>
-  {search}<script>(function(){{var l;try{{l=localStorage.getItem("wc-lang")}}catch(x){{}}if(l!=="zh"&&l!=="en")l=(navigator.language||"zh").toLowerCase().indexOf("zh")===0?"zh":"en";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l==="zh"?"zh-CN":"en";document.title=d.getAttribute("data-title-"+l);var t;try{{t=localStorage.getItem("wc-theme")}}catch(x){{}}if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}})()</script>
+  {search}<script>(function(){{var l;try{{l=localStorage.getItem("wc-lang")}}catch(x){{}}if(l!=="zh"&&l!=="en")l=(navigator.language||"zh").toLowerCase().indexOf("zh")===0?"zh":"en";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l==="zh"?"zh-CN":"en";document.title=d.getAttribute("data-title-"+l);}})()</script>
   <meta name="description" content="{e(L(desc, 'zh'))} {e(L(desc, 'en'))}">
   <meta name="author" content="Chen Weirui 陈惟蕊">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -140,7 +140,6 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
       <div class="lang" role="group" aria-label="Language 语言">
         <button type="button" data-setlang="zh" lang="zh-CN">中</button><span aria-hidden="true">/</span><button type="button" data-setlang="en" lang="en">EN</button>
       </div>
-      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode 深色模式"><span class="tt-track" aria-hidden="true"><svg class="tt-sun" viewBox="0 0 14 14"><circle cx="7" cy="7" r="2.6"/><path d="M7 .9v1.6M7 11.5v1.6M.9 7h1.6M11.5 7h1.6M2.7 2.7l1.1 1.1M10.2 10.2l1.1 1.1M2.7 11.3l1.1-1.1M10.2 3.8l1.1-1.1"/></svg><svg class="tt-moon" viewBox="0 0 14 14"><path d="M12.6 8.6A5.6 5.6 0 1 1 5.4 1.4a4.6 4.6 0 0 0 7.2 7.2z"/></svg><span class="tt-knob"></span></span></button>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu 菜单"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -222,12 +221,13 @@ cm = cur and M["shows"].get(cur["slug"])
 cur_img = cm and next((i for i in cm["images"] if not i["poster"]), cm["images"][0])
 texts_sorted = sorted(S["texts"], key=lambda t: t["date"], reverse=True)
 news_sorted = sorted([n for n in S["news"] if n["date"]], key=lambda n: n["date"], reverse=True)
-# Version B home: a three-column "wall" of featured works (site.json "hero" then "homeWorks",
-# de-duplicated) that float in as they scroll into view, Dingyi-style. The current show sits
-# in the wall as a gallery wall label at the top of the middle column; its status line
-# (recent / now on view / opening soon + countdown) is set at build time and refreshed live
-# in main.js from the show's "start"/"end" dates.
-wall_works = list({s: WORK[s] for s in S["hero"] + S["homeWorks"] if s in WORK}.values())
+# Version B home: version A's full-width slideshow (site.json "hero"), then a three-column
+# "wall" of featured works ("homeWorks") that float in as they scroll into view, then a slim
+# exhibitions strip: every show with "start"/"end" dates that is on view or opening soon, or,
+# when none is, the "currentShow" as the most recent one. The status line (recent / now on
+# view / opening soon + countdown) is set at build time and refreshed live in main.js.
+# Works already in the slideshow are left out of the wall, so nothing shows twice.
+wall_works = [WORK[s] for s in S["homeWorks"] if s in WORK and s not in S["hero"]]
 
 
 def show_status(s, today):
@@ -245,11 +245,11 @@ def wall_tile(w, d):
     im = w["images"][0]
     return f"""<a class="w-tile reveal" href="@/artworks/{e(w['slug'])}.html" style="--d:{d}ms">
           <span class="w-ph"><img src="@/{e(im['thumb'])}" srcset="@/{e(im['thumb'])} 800w, @/{e(im['src'])} 1800w" sizes="(max-width:600px) 100vw, 34vw" width="{im['w']}" height="{im['h']}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" loading="lazy"></span>
-          <span class="w-cap"><span>{B(w['title'])}</span><span>{e(w['year'])}</span></span>
+          <span class="w-cap"><span class="wc-title">{B(w['title'])}, {e(w['year'])}</span><span class="wc-meta">{B(w['medium'])}<br>{B(w['size'])}</span></span>
         </a>"""
 
 
-def wall_label(s, img):
+def show_line(s):
     st, n = show_status(s, date_cls.today())
     tpl = " ".join(f'data-{k}-{l}="{e(UI[l][k])}"' for k in ("opensIn", "closesIn", "lastDay") for l in ("zh", "en"))
     states = "".join(f'<span data-s="{k}"{"" if k == st else " hidden"}>{u(key)}</span>'
@@ -258,42 +258,50 @@ def wall_label(s, img):
     if n is not None:
         key = "opensIn" if st == "soon" else ("closesIn" if n else "lastDay")
         count = B({l: UI[l][key].replace("{n}", str(n)) for l in ("zh", "en")})
-    return f"""<aside class="w-label reveal" data-status="{st}" data-start="{e(s.get('start', ''))}" data-end="{e(s.get('end', ''))}" {tpl} style="--d:120ms">
-          <a href="@/exhibitions/{e(s['slug'])}.html">
-            {f'<span class="w-ph"><img src="@/{e(img["src"])}" width="{img["w"]}" height="{img["h"]}" alt="" loading="lazy"></span>' if img else ""}
-            <span class="wl-body">
-              <span class="wl-status"><i class="wl-dot" aria-hidden="true"></i>{states}<span class="wl-count"{"" if count else " hidden"}>{count}</span></span>
-              <span class="wl-title">{B(s['title'])}</span>
-              <span class="wl-meta">{place(s)}{"<br>" + B(s["dates"]) if s.get("dates") else ""}</span>
-              <span class="more">{u("viewShow")} →</span>
-            </span>
-          </a>
-        </aside>"""
+    return f"""<a class="show-line" href="@/exhibitions/{e(s['slug'])}.html" data-status="{st}" data-start="{e(s.get('start', ''))}" data-end="{e(s.get('end', ''))}" {tpl}>
+          <span class="wl-status"><i class="wl-dot" aria-hidden="true"></i>{states}<span class="wl-count"{"" if count else " hidden"}>{count}</span></span>
+          <span class="sl-title">{B(s['title'])}</span>
+          <span class="sl-meta">{place(s)}{" · " + B(s["dates"]) if s.get("dates") else ""}</span>
+          <span class="sl-go" aria-hidden="true">→</span>
+        </a>"""
 
+
+live_shows = [x for x in SHOWS if x.get("slug") and show_status(x, date_cls.today())[0] in ("now", "soon")]
+strip_shows = live_shows or ([cur] if cur else [])
 
 # Balance the three columns: each work goes to the currently shortest column (by image
-# height at equal width); the wall label reserves the top of the middle column.
-cols, heights = [[], [], []], [0.0, 1.35 if cur else 0.0, 0.0]
+# height at equal width).
+cols, heights = [[], [], []], [0.0, 0.0, 0.0]
 for w in wall_works:
     k = heights.index(min(heights))
     cols[k].append(w)
     heights[k] += w["images"][0]["h"] / w["images"][0]["w"] + 0.03
-first = wall_works[0]["slug"] if wall_works else ""
-wall_html = "".join(
-    '<div class="w-col">'
-    + (wall_label(cur, cur_img) if k == 1 and cur else "")
-    + "".join(wall_tile(w, k * 120).replace('class="w-tile', 'class="w-tile w-first' if w["slug"] == first else 'class="w-tile', 1) for w in col)
-    + "</div>"
-    for k, col in enumerate(cols))
+wall_html = "".join('<div class="w-col">' + "".join(wall_tile(w, k * 120) for w in col) + "</div>" for k, col in enumerate(cols))
 
 pages["index.html"] = ("", None, f"""
-    <section class="wall" aria-label="{e(UI['zh']['featured'])} / {e(UI['en']['featured'])}">
+    <section class="hero" aria-roledescription="carousel" aria-label="{e(UI['zh']['featured'])} / {e(UI['en']['featured'])}">
+      <div class="stage">
+        <div class="track" tabindex="0">{"".join(f'''
+          <figure class="slide" aria-label="{i + 1} / {len(hero)}"><a href="@/artworks/{e(w['slug'])}.html"><img src="@/{e(w['images'][0]['src'])}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" {'loading="lazy"' if i else 'fetchpriority="high"'}></a></figure>''' for i, w in enumerate(hero))}
+        </div>
+        <button type="button" class="hero-arrow prev" aria-label="Previous"><svg viewBox="0 0 12 24" aria-hidden="true"><path d="M10 2 2 12l8 10"/></svg></button>
+        <button type="button" class="hero-arrow next" aria-label="Next"><svg viewBox="0 0 12 24" aria-hidden="true"><path d="m2 2 8 10-8 10"/></svg></button>
+        <div class="dots">{"".join(f'<button type="button" aria-label="{i + 1}"></button>' for i in range(len(hero)))}</div>
+      </div>
+      <div class="hero-bar">
+        <div class="hero-caps" aria-live="polite">{"".join(f'<p class="hero-cap"{"" if i == 0 else " hidden"}><strong>{B(w["title"])}</strong>, {e(w["year"])} · {B(w["size"])}</p>' for i, w in enumerate(hero))}</div>
+      </div>
+    </section>
+    <section class="wall" aria-label="{e(UI['zh']['works'])} / {e(UI['en']['works'])}">
       {wall_html}
     </section>
     <nav class="wall-more" aria-label="More">
       <a class="more" href="@/portfolio.html">{u("works")} · {u("viewAll")} →</a>
-      <a class="more" href="@/exhibitions.html">{u("exhibitions")} · {u("viewAll")} →</a>
-    </nav>""")
+    </nav>
+    {f'''<section class="show-strip" aria-label="{e(UI['zh']['exhibitions'])} / {e(UI['en']['exhibitions'])}">
+      <div class="ss-head"><h2>{u("exhibitions")}</h2><a class="more" href="@/exhibitions.html">{u("viewAll")} →</a></div>
+      {"".join(show_line(x) for x in strip_shows)}
+    </section>''' if strip_shows else ""}""")
 
 # about
 c = S["contact"]
