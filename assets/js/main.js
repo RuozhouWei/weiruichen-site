@@ -37,6 +37,25 @@
   }), { rootMargin: "0px 0px -6% 0px" }) : null;
   document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
 
+  /* ---------- exhibitions strip (home) ----------
+     The build writes each show's status for its own date; this refreshes it for the visitor's date:
+     before "start" → opening soon + "opens in n days", start…end → now on view + "closes in
+     n days" ("last day" on the end date), after → recent exhibition. Dates are whole days in the visitor's time zone. */
+  document.querySelectorAll(".show-line[data-start][data-end]").forEach((wl) => {
+    if (!wl.dataset.start || !wl.dataset.end) return;
+    const day = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    const start = day(wl.dataset.start), end = day(wl.dataset.end), D = 864e5;
+    let [st, n, tpl] = today < start ? ["soon", Math.round((start - today) / D), "opensIn"]
+      : today <= end ? ["now", Math.round((end - today) / D), ""] : ["recent", 0, ""];
+    if (st === "now") tpl = n ? "closesIn" : "lastDay";
+    wl.dataset.status = st;
+    wl.querySelectorAll("[data-s]").forEach((s) => { s.hidden = s.dataset.s !== st; });
+    const c = wl.querySelector(".wl-count");
+    c.hidden = !tpl;
+    if (tpl) c.innerHTML = ["zh", "en"].map((l) => `<span class="${l}">${wl.getAttribute(`data-${tpl.toLowerCase()}-${l}`).replace("{n}", n)}</span>`).join("");
+  });
+
   /* ---------- filters (portfolio / exhibitions) ---------- */
   const box = document.querySelector("[data-filterable]");
   if (box) {
@@ -57,24 +76,37 @@
     const caps = [...hero.querySelectorAll(".hero-cap")], dots = [...hero.querySelectorAll(".dots button")];
     let idx = 0, timer = 0, raf = 0;
     const go = (i) => { idx = (i + n) % n; track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" }); };
+    // Autoplay: each slide gets 6.5s, timed from when it becomes current (so a manual swipe
+    // or arrow click gives the new slide its full time before the next change).
+    const DWELL = 5000;
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(() => (document.hidden ? schedule() : go(idx + 1)), DWELL); };
     const sync = () => {
+      const was = idx;
       idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
       caps.forEach((c, k) => { c.hidden = k !== idx; });
       dots.forEach((d, k) => d.setAttribute("aria-current", String(k === idx)));
+      if (idx !== was && hero.classList.contains("playing")) schedule();
     };
-    const stop = () => clearInterval(timer);
-    const play = () => { stop(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => { if (!document.hidden) go(idx + 1); }, 6500); };
+    const stop = () => { clearTimeout(timer); hero.classList.remove("playing"); };
+    const play = () => {
+      stop();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      hero.classList.add("playing");
+      schedule();
+    };
     track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
-    hero.querySelector(".prev").addEventListener("click", () => { stop(); go(idx - 1); });
-    hero.querySelector(".next").addEventListener("click", () => { stop(); go(idx + 1); });
-    dots.forEach((d, k) => d.addEventListener("click", () => { stop(); go(k); }));
+    // Arrows, segments and swipes change the slide without pausing; the new slide gets its full DWELL.
+    hero.querySelector(".prev").addEventListener("click", () => go(idx - 1));
+    hero.querySelector(".next").addEventListener("click", () => go(idx + 1));
+    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
     track.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(idx + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(idx - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
     });
-    hero.addEventListener("pointerenter", stop);
-    hero.addEventListener("pointerleave", play);
-    hero.addEventListener("focusin", stop);
+    // No pause on mouse hover. Keyboard users tabbing into the slideshow still pause it
+    // (a way to stop moving content), and it resumes when focus leaves.
+    hero.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) stop(); });
+    hero.addEventListener("focusout", (e) => { if (!hero.contains(e.relatedTarget)) play(); });
     sync(); play();
   }
 
