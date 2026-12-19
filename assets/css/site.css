@@ -225,8 +225,25 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .work{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,5vw,72px);align-items:start}
 .plates{display:grid;gap:clamp(12px,2vw,24px)}
 .plate{margin:0;display:grid;place-items:center;cursor:zoom-in}
-/* each photo fits the screen height under the header */
-.plate img{max-height:calc(100vh - var(--head) - 48px);max-height:calc(100svh - var(--head) - 48px);width:auto}
+/* desktop, only when the window is too short to show the photo and "More from this series" together
+   (main.js measures and sets html.plates-center): each photo gets a screen-high box under the header
+   and sits centred in it from page load; the plates column is pulled up over the page's top padding
+   and "← Portfolio" moves to the label. Otherwise photos keep their natural place. */
+.crumbs-side{display:none}
+@media (min-width:901px){
+  .plate img{max-height:calc(100vh - var(--head) - 48px);max-height:calc(100svh - var(--head) - 48px);width:auto}
+  .plates-center .crumbs-top{display:none}
+  .plates-center .crumbs-side{display:block}
+  .plates-center .plates{margin-top:calc(-1 * clamp(36px,6vw,96px));gap:0}
+  .plates-center .plate{height:calc(100vh - var(--head));height:calc(100svh - var(--head));min-height:360px;padding:24px 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .plates-center .plate img{max-height:100%}
+  /* a "Details" caption sits right under its photo; photo + caption are centred together */
+  .plates-center .plate:has(figcaption) img{max-height:calc(100% - 34px)}
+  .plates-center .plate figcaption{align-self:flex-start}
+}
+@media (max-width:900px){
+  .plate img{max-height:calc(100svh - var(--head) - 48px);width:auto}
+}
 .plate figcaption{font-size:13px;color:var(--mute);padding-top:10px;justify-self:start}
 .label{position:sticky;top:calc(var(--head) + 24px)}
 .label h1{font-size:clamp(24px,2.6vw,34px);font-weight:300;margin-bottom:20px}

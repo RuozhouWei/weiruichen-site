@@ -69,6 +69,24 @@
     apply();
   }
 
+  /* ---------- artwork page: centre photos only on short windows ----------
+     If the window is tall enough to show the photos and the "More from this series" heading
+     together, nothing changes. Otherwise html.plates-center gives each photo a screen-high box
+     with the photo centred in it (see site.css). Re-checked when the window is resized. */
+  const work = document.querySelector(".work");
+  if (work) {
+    const more = document.querySelector(".work ~ .page-head .sec");
+    const check = () => {
+      root.classList.remove("plates-center");
+      if (innerWidth <= 900) return;
+      const end = (more || work).getBoundingClientRect().bottom + scrollY;
+      root.classList.toggle("plates-center", end > innerHeight);
+    };
+    let rt = 0;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(check, 150); });
+    check();
+  }
+
   /* ---------- slideshow ---------- */
   const hero = document.querySelector(".hero");
   if (hero) {

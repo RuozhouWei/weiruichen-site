@@ -409,10 +409,11 @@ for i, w in enumerate(WORKS):
           </figure>""" for k, im in enumerate(w["images"]))
     pages[f"artworks/{w['slug']}.html"] = ("works", w["title"], f"""
     <section class="band"><div class="wrap">
-      <p class="kicker crumbs"><a href="@/portfolio.html">← {u("works")}</a></p>
+      <p class="kicker crumbs crumbs-top"><a href="@/portfolio.html">← {u("works")}</a></p>
       <div class="work">
         <div class="plates">{plates}</div>
         <aside class="label">
+          <p class="kicker crumbs crumbs-side"><a href="@/portfolio.html">← {u("works")}</a></p>
           <p class="kicker"><a href="@/portfolio.html#{e(series_key(w))}">{u(series_key(w))}</a></p>
           <h1>{B(w['title'])}</h1>
           <dl class="facts">{"".join(f"<dt>{u(k)}</dt><dd>{v}</dd>" for k, v in facts if v)}</dl>
