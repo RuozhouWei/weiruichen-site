@@ -30,10 +30,9 @@ def yr(w):
     return int(str(w["year"])[-4:])
 
 
-# English medium starts with a capital letter ("Basswood, matches, linen").
+# Every material in the English medium starts with a capital letter ("Basswood, Matches, Linen").
 for w in M["works"]:
-    m_en = w["medium"].get("en", "")
-    w["medium"]["en"] = m_en[:1].upper() + m_en[1:]
+    w["medium"]["en"] = ", ".join(x[:1].upper() + x[1:] for x in w["medium"].get("en", "").split(", "))
 # Portfolio order: the matchstick works first, in this order (newest series first, each series
 # counting down), then everything else newest first.
 MATCH_ORDER = (["shanshui-01", "matchstick-manifesto-01"]
@@ -185,10 +184,6 @@ def card(w, i=0):
 
 
 def show_when(s):
-    """Year, with the month when the show has a "start" date: 2026.08 / Aug 2026."""
-    if s.get("start"):
-        y, m = map(int, s["start"].split("-")[:2])
-        return B(f"{y}.{m:02d}", f"{MON[m - 1]} {y}")
     return e(s["year"])
 
 

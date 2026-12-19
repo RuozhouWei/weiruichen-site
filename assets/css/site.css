@@ -264,7 +264,9 @@ a.row:hover h3{text-decoration:underline 1px;text-underline-offset:4px}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
 /* portrait: shown whole (no crop) and kept vertically centred on the screen while the CV scrolls */
-.about figure{margin:0;position:sticky;top:var(--head);height:calc(100vh - var(--head));min-height:320px;padding:24px 0;display:flex;align-items:center;justify-content:center}
+/* the negative top margin cancels the page's top padding, so the photo box starts right under
+   the header and the photo is centred on the screen from the first moment */
+.about figure{margin:calc(-1 * clamp(36px,6vw,96px)) 0 0;position:sticky;top:var(--head);height:calc(100vh - var(--head));min-height:320px;padding:24px 0;display:flex;align-items:center;justify-content:center}
 .about figure img{max-height:100%;width:auto;filter:grayscale(1)}
 .about .bio p{font-size:clamp(17px,1.5vw,19px);line-height:1.8;max-width:34em}
 .cv{margin-top:clamp(40px,6vw,80px)}
@@ -309,7 +311,7 @@ html:lang(zh-CN) .essay p{text-align:justify}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .work,.feature,.show-head,.about,.clip{grid-template-columns:minmax(0,1fr)}
   .label,.about figure{position:static}
-  .about figure{max-width:360px;height:auto;min-height:0;justify-content:flex-start}
+  .about figure{max-width:360px;height:auto;min-height:0;justify-content:flex-start;margin:0;padding:0}
 }
 @media (max-width:600px){
   /* wall: two columns */
