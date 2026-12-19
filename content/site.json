@@ -1,7 +1,7 @@
 {
   "name": {
     "zh": "陈惟蕊",
-    "en": "Chen Weirui"
+    "en": "Weirui Chen"
   },
   "domain": "https://weiruichenstudio.com/",
   "contact": {
@@ -31,6 +31,8 @@
       "viewShow": "查看展览",
       "viewAll": "查看全部",
       "viewAllWorks": "查看全部作品",
+      "langZh": "中文",
+      "langEn": "英文",
       "selected": "作品系列",
       "latest": "评论与报道",
       "back": "返回",
@@ -98,6 +100,8 @@
       "viewShow": "View exhibition",
       "viewAll": "View all",
       "viewAllWorks": "View all works",
+      "langZh": "Chinese",
+      "langEn": "English",
       "selected": "Series",
       "latest": "Writing & press",
       "back": "Back",
@@ -156,7 +160,7 @@
       "更早的《灰色地带》《视悟系列》与纸本水墨作品，以黑白、线性与东方哲学持续追问信仰、存在与虚空。作品曾于伦敦茂美术馆、庇护教堂、千禧画廊，上海刘海粟美术馆，深圳红立方美术馆及东京都美术馆等地展出，并为刘海粟美术馆收藏。"
     ],
     "en": [
-      "Chen Weirui (b. 1982, Shanghai) graduated from the China Academy of Art and lives and works in Shanghai. Before returning to fine art, Chen worked in the digital games industry.",
+      "Weirui Chen (b. 1982, Shanghai) graduated from the China Academy of Art and lives and works in Shanghai. Before returning to fine art, Chen worked in the digital games industry.",
       "The practice centres on the life cycles of materials, using combustion, timing, preservation and recombination to make time materially perceptible. Since 2025 the Matchstick Project has grown into the series Life Matrix, Rebirth and Shanshui: each match is struck by hand and its burn recorded, and the spent remains are inlaid back into basswood, from timber to fire and back to wood.",
       "Earlier bodies of work, the Grey Zone paintings, the Seeing Enlightenment photographs and ink works on paper, pursue questions of faith, existence and emptiness through black, white and line. Chen's work has been shown at Mall Galleries, Asylum Chapel and Millennium Gallery in London, Liu Haisu Art Museum in Shanghai, Red Cube Art Museum in Shenzhen and Tokyo Metropolitan Art Museum, and is in the collection of the Liu Haisu Art Museum."
     ]
@@ -193,7 +197,7 @@
       "end": "2026-08-29",
       "text": {
         "zh": "作为 SWANFALL 2026 年度展览 ROAR 中的独立策展单元，「归尘」呈现陈惟蕊「火柴计划 - 重生」系列中的七件作品。如果 ROAR 指向强度被释放的瞬间，「归尘」则将视线转向强度消退之后仍然存在的部分。",
-        "en": "Presented as a solo programme of ROAR, SWANFALL Annual Exhibition 2026, Flames to Dust brings together seven works from Chen Weirui's Matchstick Project – Rebirth series. If ROAR suggests a moment of released intensity, Flames to Dust turns towards what remains after that intensity has passed."
+        "en": "Presented as a solo programme of ROAR, SWANFALL Annual Exhibition 2026, Flames to Dust brings together seven works from Weirui Chen's Matchstick Project – Rebirth series. If ROAR suggests a moment of released intensity, Flames to Dust turns towards what remains after that intensity has passed."
       },
       "textLink": "flames-to-dust"
     },
@@ -754,7 +758,7 @@
     },
     {
       "id": "peopleart",
-      "date": "",
+      "date": "2025-10-31",
       "lang": "zh",
       "source": {
         "zh": "人民美术网",
@@ -771,24 +775,27 @@
   "hero": [
     "rebirth-01",
     "life-matrix-02",
-    "grey-zone-01",
-    "seeing-sermon",
-    "manufacturing-faith-2",
-    "108-signals"
+    "matchstick-manifesto-01",
+    "shanshui-01",
+    "life-matrix-08",
+    "matchstick-tales-01"
   ],
   "currentShow": "2026-roar-mall-galleries",
   "homeWorks": [
     "rebirth-02",
-    "life-matrix-08",
-    "matchstick-manifesto-01",
-    "stones-could-speak",
-    "ordinary-flowers-1",
-    "game-of-life-circle",
-    "samadhi-1",
-    "formless",
-    "matchstick-tales-01",
+    "rebirth-03",
+    "rebirth-04",
+    "rebirth-05",
+    "rebirth-06",
+    "rebirth-07",
+    "life-matrix-01",
     "life-matrix-03",
-    "seeing-magnetic-field",
-    "express-my-faith-02"
+    "life-matrix-04",
+    "life-matrix-05",
+    "life-matrix-06",
+    "life-matrix-09",
+    "matchstick-tales-03",
+    "matchstick-tales-04",
+    "matchstick-tales-05"
   ]
 }
