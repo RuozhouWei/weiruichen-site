@@ -9,7 +9,7 @@ Unzip, then File → Open Folder… and pick `weiruichen-site`. To preview, open
 - `index.html` home · `about.html` 关于 / About (bio + CV) · `portfolio.html` 作品 / Portfolio (all works, filter by series)
 - `artworks/<slug>.html` one page per artwork · `exhibitions.html` + `exhibitions/<slug>.html` · `criticism.html` + `criticism/<id>.html` 艺评 · `news.html` 新闻
 
-Navigation: a top bar on laptops, a ☰ icon menu on phones. 中 / EN switch in the bar; the choice is remembered.
+Navigation: a top bar on laptops, an arrow (⌄) menu on phones. 中 / EN switch in the bar; the choice is remembered.
 
 ## Editing
 Pages are generated, so edit the content files and rebuild instead of hand-editing HTML:
@@ -27,6 +27,13 @@ Then run: `python3 tools/build_site.py` (rewrites every .html and sitemap.xml).
 ### Adding an exhibition
 Add the folder under `2.展览/个展` or `群展`, map it in `SHOWS` in `build_media.py`, re-run it, add an entry with the same `slug` to `shows` in `content/site.json`, then rebuild.
 
+### Accessibility conventions (kept by the build)
+- One `h1` per page, headings in order (h1 → h2 → h3); the home page has a visually hidden `h1` and section headings (class `vh`).
+- Works, exhibitions, texts and news are real lists (`ul.plain`); dates are `<time datetime>`.
+- Labels and alt text are written in both languages as `data-zh-…` / `data-en-…` (`tr()` in `build_site.py`); `main.js` switches them with the language, so screen readers hear one language.
+- Every image has `width`/`height`; slideshow and wall images have a `srcset` with their real widths.
+- The slideshow has a Pause / Play button and only announces captions when it is not auto-playing.
+
 Styling is all in `assets/css/site.css`; behaviour (language, menu, slideshow, lightbox, filters) in `assets/js/main.js`.
 
 ## Before publishing
@@ -38,7 +45,7 @@ Styling is all in `assets/css/site.css`; behaviour (language, menu, slideshow, l
 
 ### Footer: depends on hosting and audience
 - [ ] **ICP备案号**: legally required, with a link to beian.miit.gov.cn, *only* if hosted on servers in mainland China. Not needed when hosted abroad (Cloudflare Pages, Netlify), though loading in China may then be slow or unreliable. Decide before launch.
-- [ ] **Privacy notice**: the site has no cookies or analytics, but every page loads Google Fonts, which sends visitors' IP addresses to Google. For EU/UK visitors add a short privacy link, or self-host the fonts to remove the issue. Adding analytics later needs a privacy policy and possibly a cookie banner.
+- [ ] **Privacy notice**: the site has no cookies, analytics or third-party requests (Inter Tight is served from `assets/fonts`; Chinese uses the visitor's system font). Adding analytics later needs a privacy policy and possibly a cookie banner.
 - [ ] **Impressum**: only if the studio is based in Germany or Austria.
 
 ### Footer: nice to have
@@ -49,6 +56,5 @@ Styling is all in `assets/css/site.css`; behaviour (language, menu, slideshow, l
 
 ### Elsewhere on the site
 - [ ] **Favicon**: there is none yet; browsers show a blank tab icon.
-- [ ] **Remove the `claude:search` meta tag** from the home page (set in `page()` in `tools/build_site.py`); it looks like a leftover from building the template.
 - [ ] **404 page**: add a `404.html` ("page not found"); most hosts serve it automatically.
 - [ ] **Domain**: canonical links and `sitemap.xml` use `domain` from `content/site.json` (`https://weiruichenstudio.com/`); `robots.txt` has the same domain typed in by hand. Confirm it is the final domain and is registered and pointed at the host, and update both places if it changes.

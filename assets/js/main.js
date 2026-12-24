@@ -12,6 +12,10 @@
     root.lang = l === "zh" ? "zh-CN" : "en";
     document.title = root.getAttribute("data-title-" + l) || document.title;
     document.querySelectorAll(".lang [data-setlang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setlang === l)));
+    // labels and alt text written by the build as data-zh-<attr> / data-en-<attr> (tr() in build_site.py)
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      for (const a of [...el.attributes]) if (a.name.startsWith(`data-${l}-`)) el.setAttribute(a.name.slice(8), a.value);
+    });
     store.set("wc-lang", l);
   }
   setLang(root.getAttribute("data-lang") === "en" ? "en" : "zh");
@@ -92,7 +96,8 @@
   if (hero) {
     const track = hero.querySelector(".track"), n = track.children.length;
     const caps = [...hero.querySelectorAll(".hero-cap")], dots = [...hero.querySelectorAll(".dots button")];
-    let idx = 0, timer = 0, raf = 0;
+    const capsBox = hero.querySelector(".hero-caps"), pauseBtn = hero.querySelector(".hero-pause");
+    let idx = 0, timer = 0, raf = 0, userPaused = false;
     const go = (i) => { idx = (i + n) % n; track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" }); };
     // Autoplay: each slide gets 6.5s, timed from when it becomes current (so a manual swipe
     // or arrow click gives the new slide its full time before the next change).
@@ -105,13 +110,21 @@
       dots.forEach((d, k) => d.setAttribute("aria-current", String(k === idx)));
       if (idx !== was && hero.classList.contains("playing")) schedule();
     };
-    const stop = () => { clearTimeout(timer); hero.classList.remove("playing"); };
-    const play = () => {
+    // While it plays, captions are not announced (a screen reader would be interrupted every few
+    // seconds); once stopped, a changed caption is read out.
+    const stop = () => { clearTimeout(timer); hero.classList.remove("playing"); capsBox.setAttribute("aria-live", "polite"); };
+    const play = (force) => {
       stop();
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (userPaused || (!force && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
       hero.classList.add("playing");
+      capsBox.setAttribute("aria-live", "off");
       schedule();
     };
+    // Pause / Play: the visitor's choice holds until they press it again.
+    pauseBtn?.addEventListener("click", () => {
+      userPaused = hero.classList.contains("playing");
+      userPaused ? stop() : play(true);
+    });
     track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
     // Arrows, segments and swipes change the slide without pausing; the new slide gets its full DWELL.
     hero.querySelector(".prev").addEventListener("click", () => go(idx - 1));
@@ -137,7 +150,11 @@
     const show = (k) => { i = (k + list.length) % list.length; const el = list[i]; img.src = el.dataset.zoom; img.alt = el.dataset.cap || ""; cap.textContent = `${el.dataset.cap || ""}   ${i + 1} / ${list.length}`; };
     const open = (el) => { list = [...main.querySelectorAll("[data-zoom]")]; back = el; lb.hidden = false; document.body.style.overflow = "hidden"; show(list.indexOf(el)); lb.querySelector(".lb-close").focus(); };
     const close = () => { lb.hidden = true; document.body.style.overflow = ""; img.removeAttribute("src"); back?.focus(); };
-    main.querySelectorAll("[data-zoom]").forEach((z) => { z.tabIndex = 0; z.setAttribute("role", "button"); z.setAttribute("aria-label", "查看大图 / View larger"); });
+    main.querySelectorAll("[data-zoom]").forEach((z) => {
+      z.tabIndex = 0; z.setAttribute("role", "button");
+      z.dataset.zhAriaLabel = "查看大图"; z.dataset.enAriaLabel = "View larger"; z.setAttribute("data-i18n", "");
+      z.setAttribute("aria-label", root.getAttribute("data-lang") === "en" ? "View larger" : "查看大图");
+    });
     main.addEventListener("click", (e) => { const z = e.target.closest("[data-zoom]"); if (z && !e.target.closest("a")) open(z); });
     main.addEventListener("keydown", (e) => { const z = e.target.closest?.("[data-zoom]"); if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(z); } });
     lb.querySelector(".lb-close").addEventListener("click", close);

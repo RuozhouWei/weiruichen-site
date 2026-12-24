@@ -61,6 +61,68 @@ def B(zh, en=None, tag="span", cls=""):
     return f'<{tag} class="{zc}">{e(zh)}</{tag}><{tag} class="{ec}">{e(en)}</{tag}>'
 
 
+def tr(**attrs):
+    """Attributes in the visitor's language, e.g. tr(aria_label=("菜单", "Menu"), alt=(zh, en)).
+    The Chinese value is written first; main.js swaps every one when the language changes, so
+    screen readers hear labels and alt text in one language, not both run together."""
+    out = []
+    for k, (zh, en) in attrs.items():
+        k = k.replace("_", "-")
+        out.append(f'{k}="{e(zh)}" data-zh-{k}="{e(zh)}" data-en-{k}="{e(en)}"')
+    return " ".join(out) + " data-i18n"
+
+
+def tru(attr, key):
+    """tr() with a UI string from site.json."""
+    return tr(**{attr: (UI["zh"][key], UI["en"][key])})
+
+
+_dims = {}
+
+
+def dims(path):
+    """(width, height) of a JPEG or PNG under ROOT, read from its header; None if unknown."""
+    if path not in _dims:
+        _dims[path] = None
+        try:
+            b = (ROOT / path).read_bytes()
+            if b[:8] == b"\x89PNG\r\n\x1a\n":
+                _dims[path] = (int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big"))
+            elif b[:2] == b"\xff\xd8":
+                i = 2
+                while i < len(b) - 9:
+                    if b[i] != 0xFF:
+                        i += 1
+                        continue
+                    mk = b[i + 1]
+                    if mk in (0xD8, 0x01, 0xFF) or 0xD0 <= mk <= 0xD7:
+                        i += 1 if mk == 0xFF else 2
+                        continue
+                    if 0xC0 <= mk <= 0xCF and mk not in (0xC4, 0xC8, 0xCC):
+                        _dims[path] = (int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big"))
+                        break
+                    i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
+        except OSError:
+            pass
+    return _dims[path]
+
+
+def wh(path):
+    """width/height attributes, so the browser reserves the space before the image arrives."""
+    d = dims(path)
+    return f' width="{d[0]}" height="{d[1]}"' if d else ""
+
+
+def srcset(im):
+    """srcset with real pixel widths: the thumb is 800px on its long edge, the full image as stored."""
+    tw = round(im["w"] * 800 / max(im["w"], im["h"]))
+    return f'srcset="@/{e(im["thumb"])} {tw}w, @/{e(im["src"])} {im["w"]}w"'
+
+
+def title_alt(w, extra=("", "")):
+    return tr(alt=(w["title"]["zh"] + extra[0], w["title"]["en"] + extra[1]))
+
+
 def u(key, n=None, tag="span"):
     zh, en = UI["zh"][key], UI["en"][key]
     if n is not None:
@@ -116,14 +178,13 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
         {"@type": "WebSite", "name": "Weirui Chen 陈惟蕊", "url": DOMAIN, "inLanguage": ["zh-CN", "en"]},
         {"@type": "Person", "name": "Weirui Chen", "alternateName": "陈惟蕊", "url": DOMAIN, "jobTitle": "Artist",
          "birthDate": "1982", "birthPlace": "Shanghai", "alumniOf": {"@type": "CollegeOrUniversity", "name": "China Academy of Art"}}]}
-    search = '<meta name="claude:search" content="A bilingual Chinese and English portfolio website for a contemporary artist: portfolio of works with a page per artwork, exhibitions, about and CV, criticism and news. Minimal white gallery layout with an artwork slideshow, a top navigation bar that becomes a menu icon on phones, and a language switch. Similar to an artist studio or gallery website.">\n  ' if path == "index.html" else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN" data-lang="zh" data-title-zh="{e(tz)}" data-title-en="{e(te)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(tz)}</title>
-  {search}<script>(function(){{var l;try{{l=localStorage.getItem("wc-lang")}}catch(x){{}}if(l!=="zh"&&l!=="en")l=(navigator.language||"zh").toLowerCase().indexOf("zh")===0?"zh":"en";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l==="zh"?"zh-CN":"en";document.title=d.getAttribute("data-title-"+l);}})()</script>
+  <script>(function(){{var l;try{{l=localStorage.getItem("wc-lang")}}catch(x){{}}if(l!=="zh"&&l!=="en")l=(navigator.language||"zh").toLowerCase().indexOf("zh")===0?"zh":"en";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l==="zh"?"zh-CN":"en";document.title=d.getAttribute("data-title-"+l);}})()</script>
   <meta name="description" content="{e(L(desc, 'zh'))} {e(L(desc, 'en'))}">
   <meta name="author" content="Weirui Chen 陈惟蕊">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -135,9 +196,7 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
   <meta property="og:image" content="{e(DOMAIN + image)}">
   <meta property="og:site_name" content="Weirui Chen 陈惟蕊">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+  <link rel="preload" href="{p}assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{p}assets/css/site.css">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -145,12 +204,12 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
   <a class="skip" href="#main">{u("skip")}</a>
   <header class="site-header">
     <a class="logo" href="{p}index.html"><span class="logo-zh">陈惟蕊</span><span class="logo-en">Weirui Chen</span></a>
-    <nav id="navigation" class="nav-links" aria-label="Primary">{nav}</nav>
+    <nav id="navigation" class="nav-links" {tr(aria_label=("主导航", "Main"))}>{nav}</nav>
     <div class="header-tools">
-      <div class="lang" role="group" aria-label="Language 语言">
-        <button type="button" data-setlang="zh" lang="zh-CN">中</button><span aria-hidden="true">/</span><button type="button" data-setlang="en" lang="en">EN</button>
+      <div class="lang" role="group" {tr(aria_label=("语言", "Language"))}>
+        <button type="button" data-setlang="zh" lang="zh-CN" aria-label="中文">中</button><span aria-hidden="true">/</span><button type="button" data-setlang="en" lang="en" aria-label="English">EN</button>
       </div>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu 菜单"><span></span><span></span><span></span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" {tru("aria-label", "menu")}><span></span><span></span><span></span></button>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -158,14 +217,14 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
   </main>
   <footer class="site-footer">
     <div><span class="foot-name">陈惟蕊 Weirui Chen</span><span class="foot-meta">© <span id="year">2026</span> · {u("rights")}</span></div>
-    <nav class="foot-links" aria-label="Footer">{foot}</nav>
+    <nav class="foot-links" {tr(aria_label=("页脚导航", "Footer"))}>{foot}</nav>
     <a href="#main" class="foot-top" data-top>{u("top")}</a>
   </footer>
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" {tr(aria_label=("图片查看器", "Image viewer"))}>
     <figure><img alt=""><figcaption></figcaption></figure>
-    <button class="lb-btn lb-close" type="button" aria-label="Close">×</button>
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous">‹</button>
-    <button class="lb-btn lb-next" type="button" aria-label="Next">›</button>
+    <button class="lb-btn lb-close" type="button" {tru("aria-label", "close")}>×</button>
+    <button class="lb-btn lb-prev" type="button" {tr(aria_label=("上一张", "Previous image"))}>‹</button>
+    <button class="lb-btn lb-next" type="button" {tr(aria_label=("下一张", "Next image"))}>›</button>
   </div>
   <script src="{p}assets/js/main.js"></script>
 </body>
@@ -174,13 +233,26 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
 
 
 # ---------- reusable fragments ----------
-def card(w, i=0):
+def card(w, i=0, hl=2):
+    """One work in a grid, as a list item. hl = heading level of its title: 2 directly under the
+    page's h1, 3 under a section's h2. The filter tags sit on the list item, so a filtered-out work
+    leaves no empty grid cell."""
     im = w["images"][0]
     tags = " ".join(sorted({"all", w["cat"], w["series"]} - {""}))
-    return f"""<a class="card reveal" data-tags="{e(tags)}" style="transition-delay:{(i % 4) * 60}ms" href="@/artworks/{e(w['slug'])}.html">
-      <div class="ph"><img src="@/{e(im['thumb'])}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" loading="lazy" width="{im['w']}" height="{im['h']}"></div>
-      <div class="meta"><strong>{B(w['title'])}</strong><span>{e(w['year'])}</span></div>
-      <small>{B(w['medium'])}</small></a>"""
+    return f"""<li data-tags="{e(tags)}"><a class="card reveal" style="transition-delay:{(i % 4) * 60}ms" href="@/artworks/{e(w['slug'])}.html">
+      <div class="ph"><img src="@/{e(im['thumb'])}" {title_alt(w)} loading="lazy" width="{im['w']}" height="{im['h']}"></div>
+      <div class="meta"><h{hl} class="card-t">{B(w['title'])}</h{hl}><span>{e(w['year'])}</span></div>
+      <small>{B(w['medium'])}</small></a></li>"""
+
+
+def grid(items):
+    return '<ul class="grid plain" role="list">' + "".join(items) + "</ul>"
+
+
+def rows(items, cls=""):
+    """Index lists (exhibitions, texts, news) as real lists, one row per item."""
+    c = f"list plain {cls}".strip()
+    return f'<ul class="{c}" role="list">' + "".join(x if x.startswith("<li") else f"<li>{x}</li>" for x in items) + "</ul>"
 
 
 def show_when(s):
@@ -194,11 +266,12 @@ def show_sort(s):
 def show_row(s):
     m = s.get("slug") and M["shows"].get(s["slug"])
     dates = f" · {B(s['dates'])}" if s.get("dates") else ""
-    end = f'<img class="thumb" src="@/{e(m["cover"])}" alt="" loading="lazy">' if m and m["cover"] else ""
+    end = f'<img class="thumb" src="@/{e(m["cover"])}"{wh(m["cover"])} alt="" loading="lazy">' if m and m["cover"] else ""
     inner = f'<span class="yr">{show_when(s)}</span><div><h3>{B(s["title"])}</h3><p>{place(s)}{dates}</p></div>{end}'
+    tags = f'data-tags="all {e(s["type"])}"'
     if m and m["images"]:
-        return f'<a class="row reveal" data-tags="all {e(s["type"])}" href="@/exhibitions/{e(s["slug"])}.html">{inner}</a>'
-    return f'<div class="row reveal" data-tags="all {e(s["type"])}">{inner}</div>'
+        return f'<li {tags}><a class="row reveal" href="@/exhibitions/{e(s["slug"])}.html">{inner}</a></li>'
+    return f'<li {tags}><div class="row reveal">{inner}</div></li>'
 
 
 def text_langs(t):
@@ -211,19 +284,20 @@ def lang_tag(langs):
     return '<span class="lang-tag">' + " / ".join(u("langZh" if l == "zh" else "langEn") for l in langs) + "</span>"
 
 
-def text_row(t):
-    return f"""<a class="row reveal" href="@/criticism/{e(t['id'])}.html"><time>{date(t['date'])}</time>
-      <div><h3>{B(t['title'])}</h3><p>{B(t['author'])} · {B(t['pub'])}</p></div><span class="row-end">{lang_tag(text_langs(t))}<span class="arrow">→</span></span></a>"""
+def text_row(t, hl=2):
+    return f"""<a class="row reveal" href="@/criticism/{e(t['id'])}.html"><time datetime="{e(t['date'])}">{date(t['date'])}</time>
+      <div><h{hl}>{B(t['title'])}</h{hl}><p>{B(t['author'])} · {B(t['pub'])}</p></div><span class="row-end">{lang_tag(text_langs(t))}<span class="arrow">→</span></span></a>"""
 
 
-def news_row(n):
+def news_row(n, hl=2):
     href = n.get("url") or (f"@/criticism/{n['text']}.html" if n.get("text") else "")
     ext = ' target="_blank" rel="noopener noreferrer"' if n.get("url") else ""
     who = f" · {e(n['author'])}" if n.get("author") else ""
     pr = "" if n.get("url") else f" · {u('printed')}"
     lg = n.get("lang") or "zh"
     # the headline stays in the language it was published in (no translated title)
-    inner = f"""<time>{date(n['date'])}</time><div><h3 lang="{'zh-CN' if lg == 'zh' else 'en'}">{e(L(n['title'], lg))}</h3><p>{B(n['source'])}{who}{pr}</p></div>
+    when = f'<time datetime="{e(n["date"])}">{date(n["date"])}</time>' if n.get("date") else "<span></span>"
+    inner = f"""{when}<div><h{hl} lang="{'zh-CN' if lg == 'zh' else 'en'}">{e(L(n['title'], lg))}</h{hl}><p>{B(n['source'])}{who}{pr}</p></div>
       <span class="row-end">{lang_tag([lg])}<span class="arrow">{"↗" if n.get("url") else "→"}</span></span>"""
     return f'<a class="row reveal" href="{e(href)}"{ext}>{inner}</a>' if href else f'<div class="row reveal">{inner}</div>'
 
@@ -236,8 +310,8 @@ def head(title_key, extra=""):
     return f'<div class="page-head"><h1>{u(title_key)}</h1>{extra}</div>'
 
 
-def filter_nav(keys, counts, label):
-    return f'<nav class="filters" aria-label="{e(label)}">' + "".join(
+def filter_nav(keys, counts):
+    return f'<nav class="filters" {tr(aria_label=("按系列筛选", "Filter by series"))}>' + "".join(
         f'<a href="#{k}" data-filter="{k}"{" aria-current=\"true\"" if k == "all" else ""}>{u(k)}<sup>{counts[k]}</sup></a>' for k in keys) + "</nav>"
 
 
@@ -274,8 +348,8 @@ def show_status(s, today):
 def wall_tile(w, d):
     im = w["images"][0]
     return f"""<a class="w-tile reveal" href="@/artworks/{e(w['slug'])}.html" style="--d:{d}ms">
-          <span class="w-ph"><img src="@/{e(im['thumb'])}" srcset="@/{e(im['thumb'])} 800w, @/{e(im['src'])} 1800w" sizes="(max-width:600px) 50vw, 34vw" width="{im['w']}" height="{im['h']}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" loading="lazy"></span>
-          <span class="w-cap"><span class="wc-title">{B(w['title'])}, {e(w['year'])}</span><span class="wc-meta">{B(w['medium'])}<br>{B(w['size'])}</span></span>
+          <span class="w-ph"><img src="@/{e(im['thumb'])}" {srcset(im)} sizes="(max-width:600px) 50vw, 34vw" width="{im['w']}" height="{im['h']}" {title_alt(w)} loading="lazy"></span>
+          <div class="w-cap"><h3 class="wc-title">{B(w['title'])}, {e(w['year'])}</h3><span class="wc-meta">{B(w['medium'])}<br>{B(w['size'])}</span></div>
         </a>"""
 
 
@@ -290,14 +364,14 @@ def show_line(s):
         count = B({l: UI[l][key].replace("{n}", str(n)) for l in ("zh", "en")})
     sm = M["shows"].get(s["slug"])
     img = sm and sm["images"] and next((i for i in sm["images"] if not i["poster"]), sm["images"][0])
-    ph = f'<span class="sl-ph"><img src="@/{e(img.get("thumb") or img["src"])}" alt="" loading="lazy"></span>' if img else '<span class="sl-ph"></span>'
+    ph = f'<span class="sl-ph"><img src="@/{e(img.get("thumb") or img["src"])}" width="{img["w"]}" height="{img["h"]}" alt="" loading="lazy"></span>' if img else '<span class="sl-ph"></span>'
     return f"""<a class="show-line" href="@/exhibitions/{e(s['slug'])}.html" data-status="{st}" data-start="{e(s.get('start', ''))}" data-end="{e(s.get('end', ''))}" {tpl}>
           {ph}
-          <span class="sl-text">
+          <div class="sl-text">
           <span class="wl-status">{states}<span class="wl-count"{"" if count else " hidden"}>{count}</span></span>
-          <span class="sl-title">{B(s['title'])}</span>
+          <h3 class="sl-title">{B(s['title'])}</h3>
           <span class="sl-meta">{place(s)}{"<br>" + B(s["dates"]) if s.get("dates") else ""}</span>
-          </span>
+          </div>
           <span class="sl-go" aria-hidden="true">→</span>
         </a>"""
 
@@ -330,22 +404,24 @@ cols = min((fill3(o) for o in _cands), key=lambda r: r[0])[1]
 ratio = lambda w: w["images"][0]["h"] / w["images"][0]["w"] + 0.25
 best = min(range(1 << len(wall_works)), key=lambda m: abs(sum(ratio(w) * (1 if m >> i & 1 else -1) for i, w in enumerate(wall_works))))
 cols2 = [[w for i, w in enumerate(wall_works) if not best >> i & 1], [w for i, w in enumerate(wall_works) if best >> i & 1]]
-wall_cols = lambda cs: "".join('<div class="w-col">' + "".join(wall_tile(w, k * 120) for w in col) + "</div>" for k, col in enumerate(cs))
+wall_cols = lambda cs: f'<h2 class="vh">{B("精选作品", "Selected works")}</h2>' + "".join('<div class="w-col">' + "".join(wall_tile(w, k * 120) for w in col) + "</div>" for k, col in enumerate(cs))
 wall_html = wall_cols(cols)
 wall2_html = wall_cols(cols2)
 
 pages["index.html"] = ("", None, f"""
-    <section class="hero" aria-roledescription="carousel" aria-label="{e(UI['zh']['featured'])} / {e(UI['en']['featured'])}">
+    <h1 class="vh">{B(S["name"])}</h1>
+    <section class="hero" {tr(aria_roledescription=("轮播", "carousel"), aria_label=(UI["zh"]["featured"], UI["en"]["featured"]))}>
       <div class="stage">
-        <div class="track" tabindex="0">{"".join(f'''
-          <figure class="slide" aria-label="{i + 1} / {len(hero)}"><a href="@/artworks/{e(w['slug'])}.html"><img src="@/{e(w['images'][0]['src'])}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}" {'loading="lazy"' if i else 'fetchpriority="high"'}></a></figure>''' for i, w in enumerate(hero))}
+        <div class="track" tabindex="0" {tr(aria_label=("精选作品，可用左右方向键切换", "Featured works, use the left and right arrow keys to change slides"))}>{"".join(f'''
+          <figure class="slide" role="group" {tr(aria_roledescription=("幻灯片", "slide"), aria_label=(f"第 {i + 1} 张，共 {len(hero)} 张", f"{i + 1} of {len(hero)}"))}><a href="@/artworks/{e(w['slug'])}.html"><img src="@/{e(w['images'][0]['src'])}" {srcset(w['images'][0])} sizes="min(100vw, {round(82 * w['images'][0]['w'] / w['images'][0]['h'])}vh)" width="{w['images'][0]['w']}" height="{w['images'][0]['h']}" {title_alt(w)} {'loading="lazy"' if i else 'fetchpriority="high"'}></a></figure>''' for i, w in enumerate(hero))}
         </div>
-        <button type="button" class="hero-arrow prev" aria-label="Previous"><svg viewBox="0 0 12 24" aria-hidden="true"><path d="M10 2 2 12l8 10"/></svg></button>
-        <button type="button" class="hero-arrow next" aria-label="Next"><svg viewBox="0 0 12 24" aria-hidden="true"><path d="m2 2 8 10-8 10"/></svg></button>
-        <div class="dots">{"".join(f'<button type="button" aria-label="{i + 1}"></button>' for i in range(len(hero)))}</div>
+        <button type="button" class="hero-arrow prev" {tr(aria_label=("上一张", "Previous slide"))}><svg viewBox="0 0 12 24" aria-hidden="true"><path d="M10 2 2 12l8 10"/></svg></button>
+        <button type="button" class="hero-arrow next" {tr(aria_label=("下一张", "Next slide"))}><svg viewBox="0 0 12 24" aria-hidden="true"><path d="m2 2 8 10-8 10"/></svg></button>
+        <div class="dots">{"".join(f'<button type="button" {tr(aria_label=(f"第 {i + 1} 张", f"Slide {i + 1}"))}></button>' for i in range(len(hero)))}</div>
       </div>
       <div class="hero-bar">
-        <div class="hero-caps" aria-live="polite">{"".join(f'<p class="hero-cap"{"" if i == 0 else " hidden"}><strong>{B(w["title"])}, {e(w["year"])}</strong><span>{B(w["medium"])}</span><span>{B(w["size"])}</span></p>' for i, w in enumerate(hero))}</div>
+        <div class="hero-caps" aria-live="off">{"".join(f'<p class="hero-cap"{"" if i == 0 else " hidden"}><strong>{B(w["title"])}, {e(w["year"])}</strong><span>{B(w["medium"])}</span><span>{B(w["size"])}</span></p>' for i, w in enumerate(hero))}</div>
+        <button type="button" class="hero-pause"><span class="hp-pause">{B("暂停", "Pause")}</span><span class="hp-play">{B("播放", "Play")}</span></button>
       </div>
     </section>
     <section class="wall wall-3" aria-label="{e(UI['zh']['works'])} / {e(UI['en']['works'])}">
@@ -354,7 +430,7 @@ pages["index.html"] = ("", None, f"""
     <section class="wall wall-2" aria-label="{e(UI['zh']['works'])} / {e(UI['en']['works'])}">
       {wall2_html}
     </section>
-    <nav class="wall-more" aria-label="More">
+    <nav class="wall-more" {tr(aria_label=("更多作品", "More works"))}>
       <a class="more" href="@/portfolio.html">{u("viewAllWorks")} →</a>
     </nav>
     {f'''<section class="show-strip" aria-label="{e(UI['zh']['exhibitions'])} / {e(UI['en']['exhibitions'])}">
@@ -375,7 +451,7 @@ contact = [x for x in [c.get("email") and f'<a href="mailto:{e(c["email"])}">{e(
                        c.get("wechat") and f'WeChat {e(c["wechat"])}'] if x]
 pages["about.html"] = ("about", {"zh": UI["zh"]["about"], "en": UI["en"]["about"]}, f"""
     <section class="band"><div class="wrap about">
-      <figure class="reveal"><img src="@/assets/img/about/portrait.jpg" alt="陈惟蕊 Weirui Chen"></figure>
+      <figure class="reveal"><img src="@/assets/img/about/portrait.jpg"{wh("assets/img/about/portrait.jpg")} {tr(alt=("陈惟蕊肖像", "Portrait of Weirui Chen"))}></figure>
       <div>
         <div class="page-head"><h1>{B(S['name'])}</h1></div>
         <div class="bio reveal"><div class="zh">{"".join(f"<p>{e(p)}</p>" for p in S['bio']['zh'])}</div><div class="en">{"".join(f"<p>{e(p)}</p>" for p in S['bio']['en'])}</div></div>
@@ -394,8 +470,8 @@ pages["about.html"] = ("about", {"zh": UI["zh"]["about"], "en": UI["en"]["about"
 counts = {k: sum(in_filter(w, k) for w in WORKS) for k in FILTERS}
 pages["portfolio.html"] = ("works", {"zh": UI["zh"]["works"], "en": UI["en"]["works"]}, f"""
     <section class="band"><div class="wrap" data-filterable>
-      {head("works", filter_nav(FILTERS, counts, "Filter"))}
-      <div class="grid">{"".join(card(w, i) for i, w in enumerate(WORKS))}</div>
+      {head("works", filter_nav(FILTERS, counts))}
+      {grid(card(w, i) for i, w in enumerate(WORKS))}
     </div></section>""")
 
 for i, w in enumerate(WORKS):
@@ -404,7 +480,7 @@ for i, w in enumerate(WORKS):
     facts = [("year", B(w["year"])), ("size", B(w["size"])), ("medium", B(w["medium"])), ("series", u(series_key(w)))]
     plates = "".join(f"""
           <figure class="plate" data-zoom="@/{e(im['src'])}" data-cap="{e(w['title']['zh'])} · {e(w['title']['en'])}">
-            <img src="@/{e(im['src'])}" alt="{e(w['title']['zh'])} {e(w['title']['en'])}{' — ' + UI['en']['details'] if im['detail'] else ''}" width="{im['w']}" height="{im['h']}"{' loading="lazy"' if k else ''}>
+            <img src="@/{e(im['src'])}" {title_alt(w, (' — ' + UI['zh']['details'], ' — ' + UI['en']['details']) if im['detail'] else ('', ''))} width="{im['w']}" height="{im['h']}"{' loading="lazy"' if k else ''}>
             {f'<figcaption>{u("details")}</figcaption>' if im['detail'] else ''}
           </figure>""" for k, im in enumerate(w["images"]))
     pages[f"artworks/{w['slug']}.html"] = ("works", w["title"], f"""
@@ -412,26 +488,26 @@ for i, w in enumerate(WORKS):
       <p class="kicker crumbs crumbs-top"><a href="@/portfolio.html">← {u("works")}</a></p>
       <div class="work">
         <div class="plates">{plates}</div>
-        <aside class="label">
+        <div class="label">
           <p class="kicker crumbs crumbs-side"><a href="@/portfolio.html">← {u("works")}</a></p>
           <p class="kicker"><a href="@/portfolio.html#{e(series_key(w))}">{u(series_key(w))}</a></p>
           <h1>{B(w['title'])}</h1>
           <dl class="facts">{"".join(f"<dt>{u(k)}</dt><dd>{v}</dd>" for k, v in facts if v)}</dl>
-          <nav class="pager">
+          <nav class="pager" {tr(aria_label=("上一件和下一件作品", "Previous and next work"))}>
             <a href="@/artworks/{e(prev['slug'])}.html"><span>← {u("prev")}</span><span class="pg-t">{B(prev['title'])}</span></a>
             <a href="@/artworks/{e(nxt['slug'])}.html"><span>{u("next")} →</span><span class="pg-t">{B(nxt['title'])}</span></a>
           </nav>
-        </aside>
+        </div>
       </div>
       {f'''<hr class="rule spaced"><div class="page-head"><h2 class="sec">{u("moreSeries")}</h2></div>
-      <div class="grid">{"".join(card(x, j) for j, x in enumerate(rel))}</div>''' if rel else ""}
+      {grid(card(x, j, 3) for j, x in enumerate(rel))}''' if rel else ""}
     </div></section>""", None, w["images"][0]["src"])
 
 # exhibitions
 # Solo and group shows in separate sections, each newest first.
 ex_secs = "".join(f"""
       <section class="ex-sec"><h2 class="sec line">{u(key)}</h2>
-        <div class="list bare">{"".join(show_row(s) for s in sorted((x for x in SHOWS if x["type"] == kind), key=show_sort, reverse=True))}</div>
+        {rows((show_row(s) for s in sorted((x for x in SHOWS if x["type"] == kind), key=show_sort, reverse=True)), "bare")}
       </section>""" for kind, key in (("solo", "soloShows"), ("group", "groupShows")))
 pages["exhibitions.html"] = ("exhibitions", {"zh": UI["zh"]["exhibitions"], "en": UI["en"]["exhibitions"]}, f"""
     <section class="band"><div class="wrap">
@@ -443,7 +519,7 @@ for slug, s in SHOW.items():
     if not m or not m["images"]:
         continue
     press = [n for pid in s.get("press", []) for n in S["news"] if n["id"] == pid]
-    figs = "".join(f"""<figure class="reveal" data-zoom="@/{e(im['src'])}" data-cap="{e(s['title']['zh'])} · {e(s['title']['en'])}"><img src="@/{e(im['src'])}" alt="{e(s['title']['en'])} — {'poster' if im['poster'] else 'installation view'}" loading="lazy" width="{im['w']}" height="{im['h']}"></figure>""" for im in m["images"])
+    figs = "".join(f"""<figure class="reveal" data-zoom="@/{e(im['src'])}" data-cap="{e(s['title']['zh'])} · {e(s['title']['en'])}"><img src="@/{e(im['src'])}" {tr(alt=(s['title']['zh'] + ('，海报' if im['poster'] else '，展览现场'), s['title']['en'] + (' — poster' if im['poster'] else ' — installation view')))} loading="lazy" width="{im['w']}" height="{im['h']}"></figure>""" for im in m["images"])
     pages[f"exhibitions/{slug}.html"] = ("exhibitions", s["title"], f"""
     <section class="band"><div class="wrap">
       <p class="kicker crumbs"><a href="@/exhibitions.html">← {u("exhibitions")}</a></p>
@@ -452,8 +528,7 @@ for slug, s in SHOW.items():
           <p class="mute">{place(s)}{"<br>" + B(s['dates']) if s.get('dates') else ""}</p></div>
         <div>{B(s['text'], tag='p', cls='lede') if s.get('text') else ""}
           {f'<p><a class="more" href="@/criticism/{e(s["textLink"])}.html">{u("read")} →</a></p>' if s.get('textLink') else ""}
-          {f'<div class="list after">{"".join(news_row(n) for n in press)}</div>' if press else ""}
-          <p class="mute small after">{u("imgCount", len(m['images']))}</p></div>
+          {rows((news_row(n) for n in press), "after") if press else ""}</div>
       </div>
       <div class="masonry">{figs}</div>
     </div></section>""", None, m["images"][0]["src"])
@@ -462,7 +537,7 @@ for slug, s in SHOW.items():
 pages["criticism.html"] = ("texts", {"zh": UI["zh"]["texts"], "en": UI["en"]["texts"]}, f"""
     <section class="band"><div class="wrap">
       {head("texts")}
-      <div class="list">{"".join(text_row(t) for t in texts_sorted)}</div>
+      {rows(text_row(t) for t in texts_sorted)}
     </div></section>""")
 
 for t in S["texts"]:
@@ -479,9 +554,9 @@ for t in S["texts"]:
     pages[f"criticism/{t['id']}.html"] = ("texts", t["title"], f"""
     <section class="band"><article class="essay">
       <p class="kicker crumbs"><a href="@/criticism.html">← {u("texts")}</a></p>
-      <header><p class="kicker">{B(t['pub'])} · {date(t['date'])}</p><h1>{B(t['title'])}</h1>
+      <header><p class="kicker">{B(t['pub'])} · <time datetime="{e(t['date'])}">{date(t['date'])}</time></p><h1>{B(t['title'])}</h1>
         <p class="mute">{u("by")} {B(t['author'])}</p>{trad}</header>
-      {f'<figure class="cover" data-zoom="@/{e(t["cover"])}" data-cap="{e(t["title"]["zh"])}"><img src="@/{e(t["cover"])}" alt=""></figure>' if t.get('cover') else ""}
+      {f'<figure class="cover" data-zoom="@/{e(t["cover"])}" data-cap="{e(t["title"]["zh"])}"><img src="@/{e(t["cover"])}"{wh(t["cover"])} alt=""></figure>' if t.get('cover') else ""}
       <div class="zh" lang="zh">{body("zh")}</div><div class="en" lang="en">{body("en")}</div>
     </article></section>""", None, t.get("cover") or "assets/img/works/rebirth-01.jpg")
 
@@ -490,10 +565,10 @@ clip = next((n for n in S["news"] if n.get("image")), None)
 pages["news.html"] = ("news", {"zh": UI["zh"]["news"], "en": UI["en"]["news"]}, f"""
     <section class="band"><div class="wrap">
       {head("news")}
-      <div class="list">{"".join(news_row(n) for n in sorted(S["news"], key=lambda n: n["date"] or "", reverse=True))}</div>
+      {rows(news_row(n) for n in sorted(S["news"], key=lambda n: n["date"] or "", reverse=True))}
       {f'''<div class="clip reveal">
-        <figure data-zoom="@/{e(clip["image"])}" data-cap="{e(clip["source"]["zh"])} {e(clip["source"]["en"])}"><img src="@/{e(clip["image"])}" alt="" loading="lazy"></figure>
-        <div><p class="kicker">{B(clip["source"])} · {date(clip["date"])}</p><h2 class="clip-title">{e(L(clip["title"], clip.get("lang") or "zh"))}</h2>
+        <figure data-zoom="@/{e(clip["image"])}" data-cap="{e(clip["source"]["zh"])} {e(clip["source"]["en"])}"><img src="@/{e(clip["image"])}"{wh(clip["image"])} {tr(alt=(f'{clip["source"]["zh"]}版面', f'Page from {clip["source"]["en"]}'))} loading="lazy"></figure>
+        <div><p class="kicker">{B(clip["source"])} · <time datetime="{e(clip["date"])}">{date(clip["date"])}</time></p><h2 class="clip-title">{e(L(clip["title"], clip.get("lang") or "zh"))}</h2>
           {f'<a class="more" href="@/criticism/{e(clip["text"])}.html">{u("read")} →</a>' if clip.get("text") else ""}</div>
       </div>''' if clip else ""}
     </div></section>""")

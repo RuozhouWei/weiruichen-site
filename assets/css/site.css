@@ -3,14 +3,20 @@
   IDEA    A white-cube wall with small vinyl labels beside each piece.
   PICTURE The artworks themselves, large and uncropped, on a soft paper mat.
   COLOUR  Paper white + charcoal ink (ash); greys only, no accent colour.
-  TYPE    Inter Tight (Latin) + Noto Sans SC (Chinese), light weights; small caps-height nav like a gallery label.
+  TYPE    Inter Tight (Latin, served from assets/fonts) + the system's Chinese face (PingFang / YaHei / Noto),
+          light weights; small caps-height nav like a gallery label. No web-font requests leave the site.
   LAYOUT  Fixed thin header, full-width carousel, index lists with a hanging year column, 1240px content.
 */
+/* Inter Tight is one variable file per script (weights 300–500), self-hosted so pages don't depend on
+   Google Fonts, which is slow or blocked in mainland China. Chinese uses the system font: a full CJK web
+   font would be several MB per weight. */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 500;font-display:swap;src:url(../fonts/inter-tight-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 500;font-display:swap;src:url(../fonts/inter-tight-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
   color-scheme:light;
   --bg:#ffffff;
   --ink:#151413;
-  --mute:#86847f;
+  --mute:#6e6c67; /* 5.3:1 on white, 4.8:1 on the mat: passes WCAG AA for small text */
   --line:#e7e5e1;
   --mat:#f4f3f0;
   --accent:var(--ink);
@@ -19,7 +25,7 @@
   /* side margin: 5vw up to a 1400px window, then grows faster so big screens get more breathing room
      (1600px → 100px, 1920px → 148px, 2560px → 244px) */
   --pad:max(5vw,18px,15vw - 140px);
-  --sans:"Inter Tight","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --sans:"Inter Tight","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
@@ -36,7 +42,11 @@ a:hover{color:inherit}
 .more:hover{gap:12px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
-h1,h2,h3{font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+h1,h2,h3,h4{font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+/* headings that exist for screen readers and the page outline only */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* lists of works, shows and texts: list semantics, no bullets */
+ul.plain{list-style:none;margin:0;padding:0}
 p{margin:0 0 1em}
 /* language: every page carries both; html[data-lang] shows one */
 html[data-lang=zh] .en,html[data-lang=en] .zh{display:none!important}
@@ -62,12 +72,14 @@ html[data-lang=zh] .en,html[data-lang=en] .zh{display:none!important}
 .lang{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:16px}
 .lang button{min-width:20px;min-height:40px;color:var(--mute)}
 .lang button[aria-pressed=true]{color:var(--ink)}
-/* phone menu icon: two short lines (=) that cross into an × when open */
-.nav-toggle{display:none;width:40px;height:40px;position:relative;margin-right:-12px}
-.nav-toggle span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:transform .25s}
-.nav-toggle span:nth-child(1){top:16px}.nav-toggle span:nth-child(2){top:22px}.nav-toggle span:nth-child(3){display:none}
-body.menu-open .nav-toggle span:nth-child(1){transform:translateY(3px) rotate(45deg)}
-body.menu-open .nav-toggle span:nth-child(2){transform:translateY(-3px) rotate(-45deg)}
+/* phone menu icon: a thin down arrow (chevron), two short lines meeting at a point;
+   the whole icon turns over into an up arrow while the menu is open */
+.nav-toggle{display:none;width:40px;height:40px;position:relative;margin-right:-12px;transition:transform .45s ease}
+.nav-toggle span{position:absolute;top:22px;width:8px;height:1.5px;background:var(--ink)}
+.nav-toggle span:nth-child(1){right:20px;transform-origin:100% 50%;transform:rotate(45deg)}
+.nav-toggle span:nth-child(2){left:20px;transform-origin:0 50%;transform:rotate(-45deg)}
+.nav-toggle span:nth-child(3){display:none}
+body.menu-open .nav-toggle{transform:rotate(180deg)}
 
 @media (max-width:860px){
   .nav-toggle{display:block}
@@ -76,6 +88,15 @@ body.menu-open .nav-toggle span:nth-child(2){transform:translateY(-3px) rotate(-
   .nav-links a{font-size:18px;letter-spacing:.02em;padding:11px 0;border-bottom:1px solid var(--line)}
   body.menu-open .nav-links{opacity:1;visibility:visible;transform:none}
   body.menu-open{overflow:hidden}
+  /* links come in one after another, each rising 8px as it fades in (0.4s each, 0.15s apart);
+     on closing they all go at once with the panel */
+  .nav-links a{opacity:0;transform:translateY(8px);transition:opacity .4s ease-out,transform .4s ease-out,text-decoration-color .2s}
+  .nav-links a:nth-child(2){--i:1}.nav-links a:nth-child(3){--i:2}.nav-links a:nth-child(4){--i:3}
+  .nav-links a:nth-child(5){--i:4}.nav-links a:nth-child(6){--i:5}.nav-links a:nth-child(7){--i:6}
+  body.menu-open .nav-links a{opacity:1;transform:none;transition-delay:calc(.15s + var(--i,0) * .15s)}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){
+  .nav-links,.nav-links a,.nav-toggle{transform:none!important;transition-delay:0s!important}
 }
 
 /* ---------- layout ---------- */
@@ -138,6 +159,20 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .dots button::before{right:0;background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .dots button::after{width:0;background:color-mix(in srgb,var(--ink) 70%,transparent)}
 .dots button[aria-current=true]::after{width:100%}
+/* Pause / Play for the autoplay (WCAG 2.2.2): small grey label at the right end of the caption bar */
+.hero-pause{align-self:flex-start;font-size:13px;letter-spacing:.04em;color:var(--mute);padding:4px 0;min-height:24px;text-decoration:underline 1px transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.hero-pause:hover{color:var(--ink);text-decoration-color:currentColor}
+.hero .hp-play,.hero.playing .hp-pause{display:inline}
+.hero .hp-pause,.hero.playing .hp-play{display:none}
+/* phones: swipe instead of arrows; small round dots that sit low in the margin under the photo */
+@media (max-width:600px){
+  .hero-arrow{display:none}
+  .dots{width:auto;min-width:0;gap:0;bottom:2px}
+  .dots button{flex:none;width:14px;height:16px}
+  .dots button::before,.dots button::after{left:50%;right:auto;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%}
+  .dots button::after{opacity:0;transition:opacity .3s}
+  .dots button[aria-current=true]::after{width:4px;opacity:1}
+}
 
 .statement{font-size:clamp(24px,3.4vw,40px);font-weight:300;line-height:1.3;max-width:20em}
 
@@ -174,6 +209,7 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .wall .reveal.in{transform:none}
 /* hover caption: title, year / medium / dimensions */
 .w-cap{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:4px;padding:48px 14px 12px;font-size:13px;line-height:1.4;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.6));opacity:0;transition:opacity .3s}
+.wc-title{font-size:inherit;line-height:inherit}
 .wc-meta{font-size:12px;color:rgb(255 255 255/.78)}
 /* touch screens can't hover: the caption sits under the photo instead */
 @media (hover:none){
@@ -193,7 +229,7 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .show-line:hover .sl-ph img{transform:scale(1.04)}
 .sl-text{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .show-line:hover .sl-title{text-decoration:underline 1px;text-underline-offset:4px}
-.sl-title{font-size:clamp(17px,1.6vw,20px);line-height:1.35}
+.sl-title{font-weight:400;font-size:clamp(17px,1.6vw,20px);line-height:1.35}
 .sl-meta{font-size:13px;line-height:1.55;color:var(--mute)}
 .sl-go{color:var(--mute);transition:transform .25s}
 .show-line:hover .sl-go{transform:translateX(4px);color:var(--ink)}
@@ -215,9 +251,9 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .card img{max-width:82%;max-height:82%;width:auto;object-fit:contain;transition:transform .6s ease}
 .card img{transition:transform 1.25s ease-out}
 .card:hover img{transform:scale(1.04)}
-.card:hover .meta strong{text-decoration:underline 1px;text-underline-offset:4px}
+.card:hover .meta .card-t{text-decoration:underline 1px;text-underline-offset:4px}
 .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:16px;line-height:1.4}
-.meta strong{font-weight:400}
+.meta .card-t{font:inherit;font-weight:400;line-height:inherit}
 .meta>span{color:var(--mute);white-space:nowrap}
 .card small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 
@@ -260,10 +296,10 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .list{border-top:1px solid var(--ink)}
 .row{display:grid;grid-template-columns:7rem minmax(0,1fr) auto;gap:8px clamp(16px,3vw,40px);padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
 .row time,.row .yr{font-size:14px;color:var(--mute);align-self:start;padding-top:3px;font-variant-numeric:tabular-nums}
-.row h3{font-size:clamp(17px,1.6vw,20px);font-weight:400}
+.row :is(h2,h3){font-size:clamp(17px,1.6vw,20px);font-weight:400}
 .row p{margin:4px 0 0;font-size:15px;color:var(--mute)}
 .row .thumb{width:clamp(80px,12vw,150px);aspect-ratio:4/3;object-fit:cover;background:var(--mat)}
-a.row:hover h3{text-decoration:underline 1px;text-underline-offset:4px}
+a.row:hover :is(h2,h3){text-decoration:underline 1px;text-underline-offset:4px}
 .row-end{display:flex;align-items:center;gap:16px}
 .lang-tag{font-size:12px;letter-spacing:.06em;color:var(--mute);white-space:nowrap}
 .list.bare{border-top:0}
@@ -344,7 +380,8 @@ html:lang(zh-CN) .essay p{text-align:justify}
   .row time,.row .yr{grid-column:1/-1;padding:0}
   .row .thumb{width:84px}
   .cv .row{grid-template-columns:3.5rem minmax(0,1fr)}
-  .logo-en{display:none}
+  /* phones show one name only, in the current language */
+  html[data-lang=zh] .logo-en,html[data-lang=en] .logo-zh{display:none}
   .lightbox{padding:56px 8px}
   .lb-prev,.lb-next{top:auto;bottom:8px;transform:none}
 }
