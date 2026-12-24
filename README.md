@@ -15,7 +15,9 @@ Navigation: a top bar on laptops, an arrow (⌄) menu on phones. 中 / EN switch
 Pages are generated, so edit the content files and rebuild instead of hand-editing HTML:
 - `content/site.json` — all Chinese/English words: nav labels, bio, CV, exhibitions, criticism list, news, homepage picks, contact
 - `content/media.json` — works + exhibition images (from `tools/build_media.py`)
-- `content/texts.json` — essay text (from `tools/build_texts.py`)
+- `content/texts.json` — essay text. `void-flame` and `fire-and-ash` come from `tools/build_texts.py`; `flames-to-dust` was typed in from the exhibition PDF (re-running the tool keeps it). Blocks: `h` heading, `h3` sub-heading, `p` paragraph, `dl` venue/dates list
+- Criticism is never translated: `lang` on each text in `content/site.json` lists the language(s) it was published in (`["zh"]`, or `["en", "zh"]` for a bilingual original). A one-language text shows in that language whatever 中 / EN is set to, with an "Original text: …" line at the top; give it a title, author and publication in that language only.
+- Photos inside an essay: `figures` on the text's entry in `content/site.json`, per language — each placed `before` a paragraph/heading (exact text), or at `start` / `end`; optional `cap`, `href`, `grid` (side by side)
 
 Then run: `python3 tools/build_site.py` (rewrites every .html and sitemap.xml).
 

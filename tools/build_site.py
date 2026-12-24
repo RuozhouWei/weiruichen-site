@@ -275,9 +275,32 @@ def show_row(s):
 
 
 def text_langs(t):
-    """Languages the text itself is available in on the site (full text or excerpt)."""
-    have = [l for l in ("zh", "en") if TX.get(t["id"], {}).get(l) or (t.get("excerpt") or {}).get(l)]
-    return have or ["zh"]
+    """The language(s) a text was originally published in (site.json texts[].lang). Texts are never
+    translated on the site: a text published in one language shows in that language whichever
+    language the visitor has chosen; a bilingual original keeps both, switched by 中 / EN."""
+    return t.get("lang") or ["zh"]
+
+
+HTML_LANG = {"zh": "zh-CN", "en": "en"}
+
+
+def orig(t, field, tag="span", cls=""):
+    """A text's own words (title, author, publication) in its original language(s) only."""
+    langs = text_langs(t)
+    if len(langs) > 1:
+        return B(t[field], tag=tag, cls=cls)
+    l = langs[0]
+    c = f' class="{cls}"' if cls else ""
+    return f'<{tag}{c} lang="{HTML_LANG[l]}">{e(t[field][l])}</{tag}>'
+
+
+def orig_note(t):
+    """"Original text: Chinese" line at the top of a criticism page, in the visitor's language."""
+    langs = text_langs(t)
+    names = {"zh": {"zh": "中文", "en": "英文"}, "en": {"zh": "Chinese", "en": "English"}}
+    zh = "原文：" + "、".join(names["zh"][l] for l in langs)
+    en = "Original text: " + " and ".join(names["en"][l] for l in langs)
+    return f'<p class="orig-note">{B(zh, en)}</p>'
 
 
 def lang_tag(langs):
@@ -286,7 +309,7 @@ def lang_tag(langs):
 
 def text_row(t, hl=2):
     return f"""<a class="row reveal" href="@/criticism/{e(t['id'])}.html"><time datetime="{e(t['date'])}">{date(t['date'])}</time>
-      <div><h{hl}>{B(t['title'])}</h{hl}><p>{B(t['author'])} · {B(t['pub'])}</p></div><span class="row-end">{lang_tag(text_langs(t))}<span class="arrow">→</span></span></a>"""
+      <div>{orig(t, 'title', f'h{hl}')}<p>{orig(t, 'author')} · {orig(t, 'pub')}</p></div><span class="row-end">{lang_tag(text_langs(t))}<span class="arrow">→</span></span></a>"""
 
 
 def news_row(n, hl=2):
@@ -302,8 +325,59 @@ def news_row(n, hl=2):
     return f'<a class="row reveal" href="{e(href)}"{ext}>{inner}</a>' if href else f'<div class="row reveal">{inner}</div>'
 
 
-def blocks(arr):
-    return "".join(f"<h2>{e(t)}</h2>" if k == "h" else f"<p>{e(t)}</p>" for k, t in arr)
+def essay_fig(f, title):
+    """A photo inside an essay, with the caption from the original article (if it had one; line
+    breaks kept). "href" links the caption to the work's page; "portrait" shows it smaller.
+    Click the photo to enlarge it (lightbox)."""
+    cap = f.get("cap") or ""
+    capx = e(cap).replace("\n", "<br>")
+    if cap and f.get("href"):
+        capx = f'<a href="@/{e(f["href"])}">{capx}</a>'
+    cls = "fig portrait" if f.get("portrait") else "fig"
+    return (f'<figure class="{cls}" data-zoom="@/{e(f["src"])}" data-cap="{e(cap.split(chr(10))[0] or title)}">'
+            f'<img src="@/{e(f["src"])}"{wh(f["src"])} alt="{e(f.get("alt") or cap)}" loading="lazy">'
+            + (f"<figcaption>{capx}</figcaption>" if cap else "") + "</figure>")
+
+
+def essay_figs(figs, title):
+    """Figures for one spot, in order; neighbours marked "grid" share a two-column grid."""
+    out, run = [], []
+    for f in list(figs) + [None]:
+        if f and f.get("grid"):
+            run.append(essay_fig(f, title))
+            continue
+        if run:
+            out.append('<div class="fig-grid">' + "".join(run) + "</div>")
+            run = []
+        if f:
+            out.append(essay_fig(f, title))
+    return "".join(out)
+
+
+def blocks(arr, figs=(), title=""):
+    """Essay text: ["h", ...] section heading, ["h3", ...] sub-heading, ["p", ...] paragraph,
+    ["dl", [[label, value], ...]] facts list (venue, dates). figs (site.json texts[].figures[lang])
+    are placed before the block whose text equals their "before"; "start" = before the first
+    block, "end" = after the last."""
+    texts = {t for _, t in arr if isinstance(t, str)}
+    for f in figs:
+        if f["before"] not in ("start", "end") and f["before"] not in texts:
+            raise SystemExit(f'figure {f["src"]}: no paragraph or heading "{f["before"]}" in the essay text')
+    at = lambda key: essay_figs([f for f in figs if f["before"] == key], title)
+    out = [at("start")]
+    for k, t in arr:
+        if isinstance(t, str):
+            out.append(at(t))
+        if k == "dl":
+            out.append('<dl class="essay-facts">' + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in t) + "</dl>")
+        elif k == "h":
+            out.append(f"<h2>{e(t)}</h2>")
+        elif k == "h3":
+            out.append(f"<h3>{e(t)}</h3>")
+        else:
+            out.append(f"<p>{e(t)}</p>")
+    out.append(at("end"))
+    return "".join(out)
 
 
 def head(title_key, extra=""):
@@ -541,23 +615,24 @@ pages["criticism.html"] = ("texts", {"zh": UI["zh"]["texts"], "en": UI["en"]["te
     </div></section>""")
 
 for t in S["texts"]:
+    langs = text_langs(t)
     def body(lang):
         full = TX.get(t["id"], {}).get(lang)
-        ex = (t.get("excerpt") or {}).get(lang)
-        if full:
-            return blocks(full)
-        if ex:
-            return f'<p class="note">{e(UI[lang]["excerpt"])}</p>' + blocks(ex)
-        summ = (t.get("summary") or {}).get(lang)
-        return (f"<p>{e(summ)}</p>" if summ else "") + f'<p class="note">{e(UI[lang]["fullTextZh"])}</p><p><button type="button" class="more" data-setlang="zh">中文 →</button></p>'
-    trad = f'<p class="mute small zh">{e(UI["zh"]["traditional"])}</p>' if t.get("zhTrad") else ""
-    pages[f"criticism/{t['id']}.html"] = ("texts", t["title"], f"""
+        if not full:
+            raise SystemExit(f'{t["id"]}: no {lang} text in content/texts.json, but site.json says it was published in {lang}')
+        return blocks(full, (t.get("figures") or {}).get(lang, ()), t["title"][lang])
+    if len(langs) > 1:  # bilingual original: both, switched by 中 / EN
+        text = "".join(f'<div class="{l}" lang="{HTML_LANG[l]}">{body(l)}</div>' for l in langs)
+    else:  # one original language: shown as is, whatever language the visitor picked
+        text = f'<div lang="{HTML_LANG[langs[0]]}">{body(langs[0])}</div>'
+    title = t["title"] if len(langs) > 1 else {"zh": t["title"][langs[0]], "en": t["title"][langs[0]]}
+    pages[f"criticism/{t['id']}.html"] = ("texts", title, f"""
     <section class="band"><article class="essay">
       <p class="kicker crumbs"><a href="@/criticism.html">← {u("texts")}</a></p>
-      <header><p class="kicker">{B(t['pub'])} · <time datetime="{e(t['date'])}">{date(t['date'])}</time></p><h1>{B(t['title'])}</h1>
-        <p class="mute">{u("by")} {B(t['author'])}</p>{trad}</header>
-      {f'<figure class="cover" data-zoom="@/{e(t["cover"])}" data-cap="{e(t["title"]["zh"])}"><img src="@/{e(t["cover"])}"{wh(t["cover"])} alt=""></figure>' if t.get('cover') else ""}
-      <div class="zh" lang="zh">{body("zh")}</div><div class="en" lang="en">{body("en")}</div>
+      <header>{orig_note(t)}<p class="kicker">{orig(t, 'pub')} · <time datetime="{e(t['date'])}">{date(t['date'])}</time></p>{orig(t, 'title', 'h1')}{orig(t, 'subtitle', 'p', 'subtitle') if t.get('subtitle') else ''}
+        <p class="mute">{u("by")} {orig(t, 'author')}</p></header>
+      {f'<figure class="cover" data-zoom="@/{e(t["cover"])}" data-cap="{e(t["title"][langs[0]])}"><img src="@/{e(t["cover"])}"{wh(t["cover"])} alt=""></figure>' if t.get('cover') and not t.get('figures') else ""}
+      {text}
     </article></section>""", None, t.get("cover") or "assets/img/works/rebirth-01.jpg")
 
 # news

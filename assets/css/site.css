@@ -330,12 +330,31 @@ a.row:hover :is(h2,h3){text-decoration:underline 1px;text-underline-offset:4px}
 /* essay */
 .essay{max-width:680px;margin:0 auto}
 .essay header{margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.orig-note{display:inline-block;font-size:13px;letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);padding:3px 10px;margin:0 0 18px}
 .essay h1{font-size:clamp(26px,3.4vw,40px);font-weight:300;margin:8px 0 16px}
+.essay .subtitle{font-size:clamp(17px,1.8vw,20px);font-weight:300;line-height:1.6;margin:-6px 0 16px}
 .essay h2{font-size:18px;font-weight:500;margin:2.2em 0 .8em}
 .essay p{font-size:17px;line-height:1.95}
 html:lang(zh-CN) .essay p{text-align:justify}
 .essay .cover{margin:0 0 40px;background:var(--mat);display:grid;place-items:center;padding:clamp(16px,4vw,40px)}
 .essay .cover img{max-height:60vh;width:auto}
+/* photos inside an essay, as placed in the original article; caption small, centred, italic */
+.essay .fig{margin:44px 0;cursor:zoom-in}
+.essay .fig img{width:100%}
+.essay .fig figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:var(--mute);font-style:italic;text-align:center}
+.essay .fig figcaption a{text-decoration:underline 1px transparent;text-underline-offset:3px;transition:text-decoration-color .2s}
+.essay .fig figcaption a:hover{text-decoration-color:currentColor}
+/* several photos side by side (installation views, other works); one column on phones */
+.essay .fig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:44px 0}
+.essay .fig-grid .fig{margin:0}
+@media (max-width:600px){.essay .fig-grid{grid-template-columns:minmax(0,1fr)}}
+.essay .fig.portrait{max-width:260px;margin-left:auto;margin-right:auto}
+.essay h3{font-size:16px;font-weight:500;margin:2em 0 .7em}
+/* venue and dates at the top of an exhibition text */
+.essay-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 24px;margin:0 0 40px;padding:0 0 24px;border-bottom:1px solid var(--line);font-size:15px}
+.essay-facts dt{color:var(--mute)}
+.essay-facts dd{margin:0}
+@media (max-width:600px){.essay-facts{grid-template-columns:minmax(0,1fr);gap:0}.essay-facts dd{margin-bottom:8px}}
 .note{font-size:14px;color:var(--mute);border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin:24px 0}
 
 /* press clipping */
