@@ -62,12 +62,17 @@ html[data-lang=zh] .en,html[data-lang=en] .zh{display:none!important}
 /* the menu has a fixed width: first item starts and last item ends at the same place in both
    languages, and the gaps between words are all equal */
 .nav-links{display:flex;justify-content:space-between;width:420px}
-.nav-links a,.lang button{font-size:16px;letter-spacing:.04em;padding:8px 0;text-decoration:underline 1px transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
-/* hover: thin underline in the text colour (no grey fade) */
-.nav-links a:hover,.lang button:hover{text-decoration-color:currentColor}
+.nav-links a,.lang button{font-size:16px;letter-spacing:.04em;padding:8px 0}
+/* hover: thin underline in the text colour, growing outwards from the centre (same as the portfolio filters);
+   drawn on the word itself, so it stays word-wide in the full-width phone menu */
+.nav-links a>span,.lang button{position:relative}
+.nav-links a>span::after,.lang button::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.lang button::after{bottom:6px}
+.nav-links a:hover>span::after,.nav-links a[aria-current=page]>span::after,.lang button:hover::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.nav-links a>span::after,.lang button::after{transition:none}}
 .nav-links a:hover{color:var(--ink)}
 /* the page you're on keeps its underline */
-.nav-links a[aria-current=page]{color:var(--ink);text-decoration-color:currentColor}
+.nav-links a[aria-current=page]{color:var(--ink)}
 .header-tools{display:flex;align-items:center;gap:16px;margin-left:clamp(24px,3vw,40px)}
 .lang{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:16px}
 .lang button{min-width:20px;min-height:40px;color:var(--mute)}
@@ -90,7 +95,7 @@ body.menu-open .nav-toggle{transform:rotate(180deg)}
   body.menu-open{overflow:hidden}
   /* links come in one after another, each rising 8px as it fades in (0.4s each, 0.15s apart);
      on closing they all go at once with the panel */
-  .nav-links a{opacity:0;transform:translateY(8px);transition:opacity .4s ease-out,transform .4s ease-out,text-decoration-color .2s}
+  .nav-links a{opacity:0;transform:translateY(8px);transition:opacity .4s ease-out,transform .4s ease-out}
   .nav-links a:nth-child(2){--i:1}.nav-links a:nth-child(3){--i:2}.nav-links a:nth-child(4){--i:3}
   .nav-links a:nth-child(5){--i:4}.nav-links a:nth-child(6){--i:5}.nav-links a:nth-child(7){--i:6}
   body.menu-open .nav-links a{opacity:1;transform:none;transition-delay:calc(.15s + var(--i,0) * .15s)}
@@ -159,11 +164,6 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .dots button::before{right:0;background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .dots button::after{width:0;background:color-mix(in srgb,var(--ink) 70%,transparent)}
 .dots button[aria-current=true]::after{width:100%}
-/* Pause / Play for the autoplay (WCAG 2.2.2): small grey label at the right end of the caption bar */
-.hero-pause{align-self:flex-start;font-size:13px;letter-spacing:.04em;color:var(--mute);padding:4px 0;min-height:24px;text-decoration:underline 1px transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
-.hero-pause:hover{color:var(--ink);text-decoration-color:currentColor}
-.hero .hp-play,.hero.playing .hp-pause{display:inline}
-.hero .hp-pause,.hero.playing .hp-play{display:none}
 /* phones: swipe instead of arrows; small round dots that sit low in the margin under the photo */
 @media (max-width:600px){
   .hero-arrow{display:none}
@@ -238,20 +238,26 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .show-line[data-status=now] .wl-status>[data-s]{color:#3f9b5a}
 /* "View all works": larger than the other links, with room above and below */
 .wall-more{display:flex;justify-content:center;padding:clamp(64px,8vw,120px) var(--pad)}
-.wall-more .more{font-size:clamp(17px,1.5vw,20px);letter-spacing:.02em;gap:12px;padding-bottom:4px}
+/* "View all works": no underline; on hover the text turns grey and grows slightly */
+.wall-more .more{font-size:clamp(17px,1.5vw,20px);letter-spacing:.02em;gap:12px;padding-bottom:4px;border-bottom:0;transition:color .3s ease-out,transform .3s ease-out}
+.wall-more .more:hover{color:var(--mute);transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){.wall .reveal{transform:none;transition:opacity .4s}}
 
 /* ---------- works ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:4px 22px}
-.filters a{font-size:16px;padding:10px 0;color:var(--mute);border-bottom:1px solid transparent}
-.filters a[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.filters a{position:relative;font-size:16px;padding:10px 0;color:var(--mute)}
+/* underline grows outwards from the centre on hover; the selected filter keeps it */
+.filters a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.filters a:hover::after,.filters a[aria-current=true]::after{transform:scaleX(1)}
+.filters a[aria-current=true]{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.filters a::after{transition:none}}
 .filters sup{font-size:10px;margin-left:3px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(28px,3vw,44px) clamp(14px,2vw,28px)}
 .card .ph{background:var(--mat);aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
 .card img{max-width:82%;max-height:82%;width:auto;object-fit:contain;transition:transform .6s ease}
-.card img{transition:transform 1.25s ease-out}
-.card:hover img{transform:scale(1.04)}
-.card:hover .meta .card-t{text-decoration:underline 1px;text-underline-offset:4px}
+/* portfolio artworks: a clearer, quicker zoom than elsewhere, and no title underline */
+.card img{transition:transform .7s ease-out}
+.card:hover img{transform:scale(1.1)}
 .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:16px;line-height:1.4}
 .meta .card-t{font:inherit;font-weight:400;line-height:inherit}
 .meta>span{color:var(--mute);white-space:nowrap}

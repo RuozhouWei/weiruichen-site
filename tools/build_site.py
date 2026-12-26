@@ -30,9 +30,10 @@ def yr(w):
     return int(str(w["year"])[-4:])
 
 
-# Every material in the English medium starts with a capital letter ("Basswood, Matches, Linen").
+# Only the first letter of the English medium is a capital ("Basswood, matches, linen").
 for w in M["works"]:
-    w["medium"]["en"] = ", ".join(x[:1].upper() + x[1:] for x in w["medium"].get("en", "").split(", "))
+    en = w["medium"].get("en", "")
+    w["medium"]["en"] = en[:1].upper() + en[1:]
 # Portfolio order: the matchstick works first, in this order (newest series first, each series
 # counting down), then everything else newest first.
 MATCH_ORDER = (["shanshui-01", "matchstick-manifesto-01"]
@@ -495,7 +496,6 @@ pages["index.html"] = ("", None, f"""
       </div>
       <div class="hero-bar">
         <div class="hero-caps" aria-live="off">{"".join(f'<p class="hero-cap"{"" if i == 0 else " hidden"}><strong>{B(w["title"])}, {e(w["year"])}</strong><span>{B(w["medium"])}</span><span>{B(w["size"])}</span></p>' for i, w in enumerate(hero))}</div>
-        <button type="button" class="hero-pause"><span class="hp-pause">{B("暂停", "Pause")}</span><span class="hp-play">{B("播放", "Play")}</span></button>
       </div>
     </section>
     <section class="wall wall-3" aria-label="{e(UI['zh']['works'])} / {e(UI['en']['works'])}">

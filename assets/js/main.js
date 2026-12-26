@@ -96,8 +96,8 @@
   if (hero) {
     const track = hero.querySelector(".track"), n = track.children.length;
     const caps = [...hero.querySelectorAll(".hero-cap")], dots = [...hero.querySelectorAll(".dots button")];
-    const capsBox = hero.querySelector(".hero-caps"), pauseBtn = hero.querySelector(".hero-pause");
-    let idx = 0, timer = 0, raf = 0, userPaused = false;
+    const capsBox = hero.querySelector(".hero-caps");
+    let idx = 0, timer = 0, raf = 0;
     const go = (i) => { idx = (i + n) % n; track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" }); };
     // Autoplay: each slide gets 6.5s, timed from when it becomes current (so a manual swipe
     // or arrow click gives the new slide its full time before the next change).
@@ -113,18 +113,13 @@
     // While it plays, captions are not announced (a screen reader would be interrupted every few
     // seconds); once stopped, a changed caption is read out.
     const stop = () => { clearTimeout(timer); hero.classList.remove("playing"); capsBox.setAttribute("aria-live", "polite"); };
-    const play = (force) => {
+    const play = () => {
       stop();
-      if (userPaused || (!force && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       hero.classList.add("playing");
       capsBox.setAttribute("aria-live", "off");
       schedule();
     };
-    // Pause / Play: the visitor's choice holds until they press it again.
-    pauseBtn?.addEventListener("click", () => {
-      userPaused = hero.classList.contains("playing");
-      userPaused ? stop() : play(true);
-    });
     track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
     // Arrows, segments and swipes change the slide without pausing; the new slide gets its full DWELL.
     hero.querySelector(".prev").addEventListener("click", () => go(idx - 1));

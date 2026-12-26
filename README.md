@@ -34,7 +34,7 @@ Add the folder under `2.展览/个展` or `群展`, map it in `SHOWS` in `build_
 - Works, exhibitions, texts and news are real lists (`ul.plain`); dates are `<time datetime>`.
 - Labels and alt text are written in both languages as `data-zh-…` / `data-en-…` (`tr()` in `build_site.py`); `main.js` switches them with the language, so screen readers hear one language.
 - Every image has `width`/`height`; slideshow and wall images have a `srcset` with their real widths.
-- The slideshow has a Pause / Play button and only announces captions when it is not auto-playing.
+- The slideshow pauses while it has keyboard focus, does not auto-play under reduced motion, and only announces captions when it is not auto-playing.
 
 Styling is all in `assets/css/site.css`; behaviour (language, menu, slideshow, lightbox, filters) in `assets/js/main.js`.
 
