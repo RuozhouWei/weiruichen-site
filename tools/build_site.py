@@ -10,6 +10,7 @@ content/texts.json (tools/build_texts.py).
 Each page carries both languages: elements with class "zh" / "en"; the 中/EN
 switch (assets/js/main.js) shows one set. Search engines see both.
 """
+from itertools import combinations
 import json, re
 from datetime import date as date_cls
 from html import escape
@@ -554,7 +555,7 @@ for i, w in enumerate(WORKS):
     facts = [("year", B(w["year"])), ("size", B(w["size"])), ("medium", B(w["medium"])), ("series", u(series_key(w)))]
     plates = "".join(f"""
           <figure class="plate" data-zoom="@/{e(im['src'])}" data-cap="{e(w['title']['zh'])} · {e(w['title']['en'])}">
-            <img src="@/{e(im['src'])}" {title_alt(w, (' — ' + UI['zh']['details'], ' — ' + UI['en']['details']) if im['detail'] else ('', ''))} width="{im['w']}" height="{im['h']}"{' loading="lazy"' if k else ''}>
+            <img src="@/{e(im['src'])}" {title_alt(w, (' — ' + UI['zh']['details'], ' — ' + UI['en']['details']) if im['detail'] else ('', ''))} width="{im['w']}" height="{im['h']}" style="--r:{im['w'] / im['h']:.4f}"{' loading="lazy"' if k else ''}>
             {f'<figcaption>{u("details")}</figcaption>' if im['detail'] else ''}
           </figure>""" for k, im in enumerate(w["images"]))
     pages[f"artworks/{w['slug']}.html"] = ("works", w["title"], f"""
@@ -588,12 +589,23 @@ pages["exhibitions.html"] = ("exhibitions", {"zh": UI["zh"]["exhibitions"], "en"
       {head("exhibitions")}{ex_secs}
     </div></section>""")
 
+def split_columns(ims, n=3):
+    """Cut the photos, in order, into n columns as even in height as possible. Done here rather than with
+    CSS `columns`, which the browser re-balances while the page is in use, making photos jump."""
+    hs = [im["h"] / im["w"] + .04 for im in ims]  # .04 = the gap below a photo, relative to its width
+    n = min(n, len(ims))
+    cuts = min(combinations(range(1, len(ims)), n - 1),
+               key=lambda c: sum(sum(hs[a:b]) ** 2 for a, b in zip((0, *c), (*c, len(ims)))))
+    return [ims[a:b] for a, b in zip((0, *cuts), (*cuts, len(ims)))]
+
+
 for slug, s in SHOW.items():
     m = M["shows"].get(slug)
     if not m or not m["images"]:
         continue
     press = [n for pid in s.get("press", []) for n in S["news"] if n["id"] == pid]
-    figs = "".join(f"""<figure class="reveal" data-zoom="@/{e(im['src'])}" data-cap="{e(s['title']['zh'])} · {e(s['title']['en'])}"><img src="@/{e(im['src'])}" {tr(alt=(s['title']['zh'] + ('，海报' if im['poster'] else '，展览现场'), s['title']['en'] + (' — poster' if im['poster'] else ' — installation view')))} loading="lazy" width="{im['w']}" height="{im['h']}"></figure>""" for im in m["images"])
+    fig = lambda im: f"""<figure class="reveal" data-zoom="@/{e(im['src'])}" data-cap="{e(s['title']['zh'])} · {e(s['title']['en'])}"><img src="@/{e(im['src'])}" {tr(alt=(s['title']['zh'] + ('，海报' if im['poster'] else '，展览现场'), s['title']['en'] + (' — poster' if im['poster'] else ' — installation view')))} loading="lazy" width="{im['w']}" height="{im['h']}"></figure>"""
+    figs = "".join(f'<div class="m-col">{"".join(map(fig, col))}</div>' for col in split_columns(m["images"]))
     pages[f"exhibitions/{slug}.html"] = ("exhibitions", s["title"], f"""
     <section class="band"><div class="wrap">
       <p class="kicker crumbs"><a href="@/exhibitions.html">← {u("exhibitions")}</a></p>

@@ -125,10 +125,10 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .clip-title{font-size:clamp(22px,2.4vw,30px);font-weight:300;margin-bottom:16px}
 .more{font-size:15px;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid currentColor;padding-bottom:2px}
 
-/* reveal (the one motion) */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto!important}}
+/* reveal: photos fade in where they are; nothing slides, so the layout stays still while scrolling */
+.reveal{opacity:0;transition:opacity .8s ease}
+.reveal.in{opacity:1}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transition:none}*{scroll-behavior:auto!important}}
 
 /* ---------- hero carousel ---------- */
 /* full-bleed: slides run edge to edge under the header; caption bar stays aligned with page content */
@@ -194,8 +194,8 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
 
 /* ---------- home wall (version B) ----------
-   Three balanced columns of featured works at their natural proportions; each tile floats up
-   into place as it scrolls into view (staggered per column via --d), slow zoom on hover.
+   Three balanced columns of featured works at their natural proportions; each tile fades
+   in as it scrolls into view (staggered per column via --d), slow zoom on hover.
    */
 .wall{--gap:clamp(8px,1vw,12px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start;padding:clamp(32px,4vw,56px) var(--pad) 0}
 .w-col{display:flex;flex-direction:column;gap:var(--gap)}
@@ -205,8 +205,7 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .w-ph{display:block;overflow:hidden}
 .w-ph img{display:block;width:100%;height:auto;transition:transform 1.25s ease-out}
 .w-tile:hover img{transform:scale(1.04)}
-.wall .reveal{transform:translateY(48px);transition:opacity 1s ease,transform 1s ease;transition-delay:var(--d,0ms)}
-.wall .reveal.in{transform:none}
+.wall .reveal{transition:opacity 1s ease;transition-delay:var(--d,0ms)}
 /* hover caption: title, year / medium / dimensions */
 .w-cap{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:4px;padding:48px 14px 12px;font-size:13px;line-height:1.4;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.6));opacity:0;transition:opacity .3s}
 .wc-title{font-size:inherit;line-height:inherit}
@@ -222,7 +221,13 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
    No rules: rows are separated by space only. */
 .show-strip{padding:clamp(40px,5vw,64px) var(--pad) clamp(56px,7vw,104px)}
 .ss-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px}
-.ss-head h2{margin:0;font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ss-head h2{margin:0;font-size:15px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+/* "View all": same size as the heading; on hover it turns grey and grows slightly, and a thin underline grows from the centre */
+.ss-head .more{position:relative;flex:none;font-size:15px;font-weight:400;letter-spacing:.08em;border-bottom:0;transform-origin:right center;transition:color .3s ease-out,transform .3s ease-out}
+.ss-head .more::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.ss-head .more:is(:hover,:focus-visible){gap:8px;color:var(--mute);transform:scale(1.08)}
+.ss-head .more:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.ss-head .more,.ss-head .more::after{transition:none}}
 .show-line{display:grid;grid-template-columns:clamp(120px,18vw,220px) minmax(0,1fr) auto;align-items:center;gap:16px clamp(20px,3vw,40px);padding:20px 0;color:inherit}
 .sl-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--mat)}
 .sl-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.25s ease-out}
@@ -241,7 +246,6 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 /* "View all works": no underline; on hover the text turns grey and grows slightly */
 .wall-more .more{font-size:clamp(17px,1.5vw,20px);letter-spacing:.02em;gap:12px;padding-bottom:4px;border-bottom:0;transition:color .3s ease-out,transform .3s ease-out}
 .wall-more .more:hover{color:var(--mute);transform:scale(1.08)}
-@media (prefers-reduced-motion:reduce){.wall .reveal{transform:none;transition:opacity .4s}}
 
 /* ---------- works ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:4px 22px}
@@ -254,7 +258,8 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
 .filters sup{font-size:10px;margin-left:3px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(28px,3vw,44px) clamp(14px,2vw,28px)}
 .card .ph{background:var(--mat);aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
-.card img{max-width:82%;max-height:82%;width:auto;object-fit:contain;transition:transform .6s ease}
+/* fixed box, not width:auto: an image that is still loading would otherwise start at size 0 and pop out */
+.card img{width:82%;height:82%;object-fit:contain;transition:transform .6s ease}
 /* portfolio artworks: a clearer, quicker zoom than elsewhere, and no title underline */
 .card img{transition:transform .7s ease-out}
 .card:hover img{transform:scale(1.1)}
@@ -273,7 +278,7 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
    and "← Portfolio" moves to the label. Otherwise photos keep their natural place. */
 .crumbs-side{display:none}
 @media (min-width:901px){
-  .plate img{max-height:calc(100vh - var(--head) - 48px);max-height:calc(100svh - var(--head) - 48px);width:auto}
+  .plate img{max-height:calc(100vh - var(--head) - 48px);max-height:calc(100svh - var(--head) - 48px);width:min(100%,(100svh - var(--head) - 48px)*var(--r));object-fit:contain}
   .plates-center .crumbs-top{display:none}
   .plates-center .crumbs-side{display:block}
   .plates-center .plates{margin-top:calc(-1 * clamp(36px,6vw,96px));gap:0}
@@ -284,7 +289,7 @@ main{padding-top:var(--head);min-height:70vh;outline:none}
   .plates-center .plate figcaption{align-self:flex-start}
 }
 @media (max-width:900px){
-  .plate img{max-height:calc(100svh - var(--head) - 48px);width:auto}
+  .plate img{max-height:calc(100svh - var(--head) - 48px);width:min(100%,(100svh - var(--head) - 48px)*var(--r));object-fit:contain}
 }
 .plate figcaption{font-size:13px;color:var(--mute);padding-top:10px;justify-self:start}
 .label{position:sticky;top:calc(var(--head) + 24px)}
@@ -316,8 +321,11 @@ a.row:hover :is(h2,h3){text-decoration:underline 1px;text-underline-offset:4px}
 .show-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);margin-bottom:clamp(32px,5vw,64px)}
 .show-head h1{font-size:clamp(28px,4vw,46px);font-weight:300;margin-bottom:16px}
 .show-head .lede{font-size:17px;max-width:36em}
-.masonry{columns:3 280px;column-gap:clamp(12px,2vw,20px)}
-.masonry figure{margin:0 0 clamp(12px,2vw,20px);break-inside:avoid;cursor:zoom-in;background:var(--mat)}
+/* fixed columns, filled by split_columns() in build_site.py: photos never move from one to another */
+.masonry{--gap:clamp(12px,2vw,20px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
+.m-col{display:flex;flex-direction:column;gap:var(--gap)}
+.masonry figure{margin:0;cursor:zoom-in;background:var(--mat)}
+@media (max-width:640px){.masonry{grid-template-columns:minmax(0,1fr)}}
 .masonry img{width:100%}
 
 /* about */

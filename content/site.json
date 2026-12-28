@@ -95,7 +95,7 @@
       "painting": "Painting & Ink",
       "photography": "Photography",
       "mixed": "Mixed Media",
-      "seeing": "Seeing Enlightenment",
+      "seeing": "Shiwu",
       "current": "Recent exhibition",
       "viewShow": "View exhibition",
       "viewAll": "View all",
@@ -162,7 +162,7 @@
     "en": [
       "Weirui Chen (b. 1982, Shanghai) graduated from the China Academy of Art and lives and works in Shanghai. Before returning to fine art, Chen worked in the digital games industry.",
       "The practice centres on the life cycles of materials, using combustion, timing, preservation and recombination to make time materially perceptible. Since 2025 the Matchstick Project has grown into the series Life Matrix, Rebirth and Shanshui: each match is struck by hand and its burn recorded, and the spent remains are inlaid back into basswood, from timber to fire and back to wood.",
-      "Earlier bodies of work, the Grey Zone paintings, the Seeing Enlightenment photographs and ink works on paper, pursue questions of faith, existence and emptiness through black, white and line. Chen's work has been shown at Mall Galleries, Asylum Chapel and Millennium Gallery in London, Liu Haisu Art Museum in Shanghai, Red Cube Art Museum in Shenzhen and Tokyo Metropolitan Art Museum, and is in the collection of the Liu Haisu Art Museum."
+      "Earlier bodies of work, the Grey Zone paintings, the Shiwu photographs and ink works on paper, pursue questions of faith, existence and emptiness through black, white and line. Chen's work has been shown at Mall Galleries, Asylum Chapel and Millennium Gallery in London, Liu Haisu Art Museum in Shanghai, Red Cube Art Museum in Shenzhen and Tokyo Metropolitan Art Museum, and is in the collection of the Liu Haisu Art Museum."
     ]
   },
   "education": [
@@ -207,7 +207,7 @@
       "year": "2026",
       "title": {
         "zh": "隅·光",
-        "en": "Corner · Light"
+        "en": "Corner Lights"
       },
       "venue": {
         "zh": "叁柒贰叁美术馆",
@@ -282,7 +282,7 @@
       "year": "2025",
       "title": {
         "zh": "机·智——第十八届上海青年美术大展",
-        "en": "Machine · Wit — 18th Shanghai Youth Art Exhibition"
+        "en": "Tech·Wit: The 18th Shanghai Youth Art Exhibition"
       },
       "venue": {
         "zh": "刘海粟美术馆",
@@ -333,7 +333,7 @@
       "year": "2024",
       "title": {
         "zh": "秘色·敦煌——海上青年艺术家作品邀请展",
-        "en": "Mise · Dunhuang — Invitational Exhibition of Shanghai Young Artists"
+        "en": "Mise · Dunhuang — Invitational Exhibition of Works by Young Artists"
       },
       "venue": {
         "zh": "山塘街状元雕花楼 / 苏州二建展厅",
@@ -350,7 +350,7 @@
       "year": "2023",
       "title": {
         "zh": "记录信仰",
-        "en": "Recording Faith"
+        "en": "Record Faith"
       },
       "venue": {
         "zh": "红立方美术馆",
@@ -366,7 +366,7 @@
       "year": "2023",
       "title": {
         "zh": "代言——第三届朵云艺“书”节联展",
-        "en": "Endorsement — 3rd Duoyun Book Festival Joint Exhibition"
+        "en": "Daiyan — 3rd Duoyun Art “Book” Festival Joint Exhibition"
       },
       "venue": {
         "zh": "朵云书院旗舰店 / 思南书局 / 朵云书院广富林店",
@@ -387,7 +387,7 @@
       },
       "venue": {
         "zh": "灰墙艺术中心",
-        "en": "Grey Wall Art Center"
+        "en": "Grey Wall Art Centre"
       },
       "city": {
         "zh": "上海",
@@ -415,7 +415,7 @@
       "year": "2019",
       "title": {
         "zh": "天地合",
-        "en": "Heaven and Earth United"
+        "en": "Tian Di He"
       },
       "venue": {
         "zh": "Venue",
@@ -463,7 +463,7 @@
       "year": "2018",
       "title": {
         "zh": "爱恨离——国际当代艺术群展",
-        "en": "Love, Hate, Parting — International Contemporary Group Show"
+        "en": "Ai Hen Li — International Contemporary Group Show"
       },
       "venue": {
         "zh": "翼树空间",
@@ -495,7 +495,7 @@
       "year": "2017",
       "title": {
         "zh": "生死易",
-        "en": "Life, Death, Change"
+        "en": "Sheng Si Yi"
       },
       "venue": {
         "zh": "同济大学美术馆",
@@ -516,7 +516,7 @@
       },
       "venue": {
         "zh": "DEHEART 德荷当代艺术中心",
-        "en": "DEHEART Contemporary Art Center"
+        "en": "DEHEART Contemporary Art Centre"
       },
       "city": {
         "zh": "上海",
@@ -528,7 +528,7 @@
       "year": "2016",
       "title": {
         "zh": "陆拾回",
-        "en": "Sixty Returns"
+        "en": "Lu Shi Hui"
       },
       "venue": {
         "zh": "香榭丽舍大道 50 号",
@@ -560,7 +560,7 @@
     {
       "year": "2026",
       "zh": "《何以中国》海报视觉主设计，中国中福会出版社",
-      "en": "What Makes China — lead poster design, China Welfare Institute Publishing House"
+      "en": "He Yi Zhongguo — lead poster design, China Welfare Institute Publishing House"
     },
     {
       "year": "2025",
