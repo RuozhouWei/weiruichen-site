@@ -255,7 +255,7 @@ def card(w, i=0, hl=2):
     leaves no empty grid cell."""
     im = w["images"][0]
     tags = " ".join(sorted({"all", w["cat"], w["series"]} - {""}))
-    return f"""<li data-tags="{e(tags)}"><a class="card reveal" style="transition-delay:{(i % 4) * 60}ms" href="@/artworks/{e(w['slug'])}.html">
+    return f"""<li data-tags="{e(tags)}"><a class="card reveal" style="transition-delay:{(i % 4) * 60}ms" href="@/portfolio/{e(w['slug'])}.html">
       <div class="ph"><img src="@/{e(im['thumb'])}" {title_alt(w)} loading="lazy" width="{im['w']}" height="{im['h']}"></div>
       <div class="meta"><h{hl} class="card-t">{B(w['title'])}</h{hl}><span>{e(w['year'])}</span></div>
       <small>{B(w['medium'])}</small></a></li>"""
@@ -437,7 +437,7 @@ def show_status(s, today):
 
 def wall_tile(w, d):
     im = w["images"][0]
-    return f"""<a class="w-tile reveal" href="@/artworks/{e(w['slug'])}.html" style="--d:{d}ms">
+    return f"""<a class="w-tile reveal" href="@/portfolio/{e(w['slug'])}.html" style="--d:{d}ms">
           <span class="w-ph"><img src="@/{e(im['thumb'])}" {srcset(im)} sizes="(max-width:600px) 50vw, 34vw" width="{im['w']}" height="{im['h']}" {title_alt(w)} loading="lazy"></span>
           <div class="w-cap"><h3 class="wc-title">{B(w['title'])}, {e(w['year'])}</h3><span class="wc-meta">{B(w['medium'])}<br>{B(w['size'])}</span></div>
         </a>"""
@@ -503,7 +503,7 @@ pages["index.html"] = ("", None, f"""
     <section class="hero" {tr(aria_roledescription=("轮播", "carousel"), aria_label=(UI["zh"]["featured"], UI["en"]["featured"]))}>
       <div class="stage">
         <div class="track" tabindex="0" {tr(aria_label=("精选作品，可用左右方向键切换", "Featured works, use the left and right arrow keys to change slides"))}>{"".join(f'''
-          <figure class="slide" role="group" {tr(aria_roledescription=("幻灯片", "slide"), aria_label=(f"第 {i + 1} 张，共 {len(hero)} 张", f"{i + 1} of {len(hero)}"))}><a href="@/artworks/{e(w['slug'])}.html"><img src="@/{e(w['images'][0]['src'])}" {srcset(w['images'][0])} sizes="min(100vw, {round(82 * w['images'][0]['w'] / w['images'][0]['h'])}vh)" width="{w['images'][0]['w']}" height="{w['images'][0]['h']}" {title_alt(w)} {'loading="lazy"' if i else 'fetchpriority="high"'}></a></figure>''' for i, w in enumerate(hero))}
+          <figure class="slide" role="group" {tr(aria_roledescription=("幻灯片", "slide"), aria_label=(f"第 {i + 1} 张，共 {len(hero)} 张", f"{i + 1} of {len(hero)}"))}><a href="@/portfolio/{e(w['slug'])}.html"><img src="@/{e(w['images'][0]['src'])}" {srcset(w['images'][0])} sizes="min(100vw, {round(82 * w['images'][0]['w'] / w['images'][0]['h'])}vh)" width="{w['images'][0]['w']}" height="{w['images'][0]['h']}" {title_alt(w)} {'loading="lazy"' if i else 'fetchpriority="high"'}></a></figure>''' for i, w in enumerate(hero))}
         </div>
         <button type="button" class="hero-arrow prev" {tr(aria_label=("上一张", "Previous slide"))}><svg viewBox="0 0 12 24" aria-hidden="true"><path d="M10 2 2 12l8 10"/></svg></button>
         <button type="button" class="hero-arrow next" {tr(aria_label=("下一张", "Next slide"))}><svg viewBox="0 0 12 24" aria-hidden="true"><path d="m2 2 8 10-8 10"/></svg></button>
@@ -572,7 +572,7 @@ for i, w in enumerate(WORKS):
             <img src="@/{e(im['src'])}" {title_alt(w, (' — ' + UI['zh']['details'], ' — ' + UI['en']['details']) if im['detail'] else ('', ''))} width="{im['w']}" height="{im['h']}" style="--r:{im['w'] / im['h']:.4f}"{' loading="lazy"' if k else ''}>
             {f'<figcaption>{u("details")}</figcaption>' if im['detail'] else ''}
           </figure>""" for k, im in enumerate(w["images"]))
-    pages[f"artworks/{w['slug']}.html"] = ("works", w["title"], f"""
+    pages[f"portfolio/{w['slug']}.html"] = ("works", w["title"], f"""
     <section class="band"><div class="wrap">
       <p class="kicker crumbs crumbs-top"><a href="@/portfolio.html">← {u("works")}</a></p>
       <div class="work">
@@ -583,8 +583,8 @@ for i, w in enumerate(WORKS):
           <h1>{B(w['title'])}</h1>
           <dl class="facts">{"".join(f"<dt>{u(k)}</dt><dd>{v}</dd>" for k, v in facts if v)}</dl>
           <nav class="pager" {tr(aria_label=("上一件和下一件作品", "Previous and next work"))}>
-            <a href="@/artworks/{e(prev['slug'])}.html"><span>← {u("prev")}</span><span class="pg-t">{B(prev['title'])}</span></a>
-            <a href="@/artworks/{e(nxt['slug'])}.html"><span>{u("next")} →</span><span class="pg-t">{B(nxt['title'])}</span></a>
+            <a href="@/portfolio/{e(prev['slug'])}.html"><span>← {u("prev")}</span><span class="pg-t">{B(prev['title'])}</span></a>
+            <a href="@/portfolio/{e(nxt['slug'])}.html"><span>{u("next")} →</span><span class="pg-t">{B(nxt['title'])}</span></a>
           </nav>
         </div>
       </div>
@@ -675,7 +675,7 @@ pages["news.html"] = ("news", {"zh": UI["zh"]["news"], "en": UI["en"]["news"]}, 
     </div></section>""")
 
 # ---------- write ----------
-for sub in ["artworks", "exhibitions", "criticism"]:
+for sub in ["portfolio", "exhibitions", "criticism", "artworks"]:
     d = ROOT / sub
     d.mkdir(exist_ok=True)
     for old in d.glob("*.html"):
@@ -683,6 +683,21 @@ for sub in ["artworks", "exhibitions", "criticism"]:
 for path, (active, title, body, *rest) in pages.items():
     html = page(path, active, title, body, *(rest[:1] or [None]), *(rest[1:2] or []))
     (ROOT / path).write_text(short_links(html), "utf-8")
+
+# Artwork pages used to live at /artworks/<slug>; forward old links to /portfolio/<slug>.
+for w in WORKS:
+    new = f"portfolio/{e(w['slug'])}"
+    (ROOT / "artworks" / f"{w['slug']}.html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{e(L(w['title'], 'zh'))} | 陈惟蕊 Weirui Chen</title>
+  <link rel="canonical" href="{e(DOMAIN)}{new}">
+  <meta http-equiv="refresh" content="0; url=../{new}">
+</head>
+<body><p><a href="../{new}">{e(L(w['title'], 'zh'))} · {e(L(w['title'], 'en'))}</a></p></body>
+</html>
+""", "utf-8")
 
 urls = "".join(f"  <url><loc>{DOMAIN}{public_path(p)}</loc></url>\n" for p in pages)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', "utf-8")
