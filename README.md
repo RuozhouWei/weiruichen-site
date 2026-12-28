@@ -7,7 +7,7 @@ Unzip, then File → Open Folder… and pick `weiruichen-site`. To preview, run 
 
 ## Pages
 - `index.html` home · `about.html` 关于 / About (bio + CV) · `portfolio.html` 作品 / Portfolio (all works, filter by series)
-- `artworks/<slug>.html` one page per artwork · `exhibitions.html` + `exhibitions/<slug>.html` · `criticism.html` + `criticism/<id>.html` 艺评 · `news.html` 新闻
+- `portfolio/<slug>.html` one page per artwork (`artworks/<slug>.html` only forwards old links there) · `exhibitions.html` + `exhibitions/<slug>.html` · `criticism.html` + `criticism/<id>.html` 艺评 · `news.html` 新闻
 
 Navigation: a top bar on laptops, an arrow (⌄) menu on phones. 中 / EN switch in the bar; the choice is remembered.
 
