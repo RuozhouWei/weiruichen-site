@@ -1,9 +1,9 @@
 # Chen Weirui 陈惟蕊 — artist site template
 
-Static HTML site: one real page per section, artwork, exhibition and essay. No server code; upload the folder to any static host.
+Static HTML site: one real page per section, artwork, exhibition and essay. No server code. Links have no `.html` (`/about`, not `/about.html`), so the host must serve `about.html` at `/about`; GitHub Pages, where the site is hosted, does this automatically.
 
 ## Open in VS Code
-Unzip, then File → Open Folder… and pick `weiruichen-site`. To preview, open `index.html` in a browser, or install the **Live Server** extension and click "Go Live". No npm install or build step is needed to view or host it.
+Unzip, then File → Open Folder… and pick `weiruichen-site`. To preview, run `python3 tools/serve.py` and open http://localhost:8765/. Opening `index.html` directly or using Live Server shows the page, but links to other pages will not work. No npm install or build step is needed to view or host it.
 
 ## Pages
 - `index.html` home · `about.html` 关于 / About (bio + CV) · `portfolio.html` 作品 / Portfolio (all works, filter by series)

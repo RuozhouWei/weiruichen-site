@@ -160,6 +160,20 @@ NAV = [("about", "about.html"), ("works", "portfolio.html"), ("exhibitions", "ex
        ("texts", "criticism.html"), ("news", "news.html")]
 
 
+def public_path(path):
+    """Address of a page as visitors see it: no .html, and the home page is the site root."""
+    return "" if path == "index.html" else path.removesuffix(".html")
+
+
+def short_links(html):
+    """Drop .html from links within the site (the host serves about.html at /about).
+    Links to other websites are left alone."""
+    def fix(m):
+        up, name, frag = m.groups()
+        return f'href="{(up or "./") if name == "index" else up + name}{frag}"'
+    return re.sub(r'href="((?:\.\./)*)([\w/-]+)\.html((?:#[^"]*)?)"', fix, html)
+
+
 def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-01.jpg"):
     depth = path.count("/")
     p = "../" * depth
@@ -168,7 +182,7 @@ def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-0
     te = (L(title, "en") + " | " if title else "") + "Weirui Chen 陈惟蕊"
     desc = desc or {"zh": "陈惟蕊（Weirui Chen）艺术家官方网站：作品、展览、简历、艺评与新闻。",
                     "en": "Official website of artist Weirui Chen: portfolio, exhibitions, CV, criticism and news."}
-    url = DOMAIN + ("" if path == "index.html" else path)
+    url = DOMAIN + public_path(path)
     nav = "".join(f'<a href="{p}{href}"{" aria-current=\"page\"" if k == active else ""}>{u(k)}</a>' for k, href in NAV)
     c = S["contact"]
     foot = "".join(f'<a href="{p}{href}">{u(k)}</a>' for k, href in NAV)
@@ -668,8 +682,8 @@ for sub in ["artworks", "exhibitions", "criticism"]:
         old.unlink()
 for path, (active, title, body, *rest) in pages.items():
     html = page(path, active, title, body, *(rest[:1] or [None]), *(rest[1:2] or []))
-    (ROOT / path).write_text(html, "utf-8")
+    (ROOT / path).write_text(short_links(html), "utf-8")
 
-urls = "".join(f"  <url><loc>{DOMAIN}{'' if p == 'index.html' else p}</loc></url>\n" for p in pages)
+urls = "".join(f"  <url><loc>{DOMAIN}{public_path(p)}</loc></url>\n" for p in pages)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', "utf-8")
 print(f"wrote {len(pages)} pages")
