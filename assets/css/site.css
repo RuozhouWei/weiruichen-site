@@ -416,6 +416,8 @@ html:lang(zh-CN) .essay p{text-align:justify}
   .row time,.row .yr{grid-column:1/-1;padding:0}
   .row .thumb{width:84px}
   .cv .row{grid-template-columns:3.5rem minmax(0,1fr)}
+  /* CV: the year stays beside its entry, otherwise the text drops into the narrow year column */
+  .cv .row .yr{grid-column:auto}
   /* phones show one name only, in the current language */
   html[data-lang=zh] .logo-en,html[data-lang=en] .logo-zh{display:none}
   .lightbox{padding:56px 8px}
