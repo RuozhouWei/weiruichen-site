@@ -41,7 +41,7 @@ Styling is all in `assets/css/site.css`; behaviour (language, menu, slideshow, l
 ## Before publishing
 
 ### Footer: required
-- [ ] **Contact details**: fill in `contact` in `content/site.json` (`email`, `instagram`, `wechat`). All three are empty, so the site currently offers no way to get in touch. The footer and About page pick them up automatically. Prefer a studio address on the domain (e.g. `studio@weiruichenstudio.com`). WeChat is shown on the About page only; for Chinese visitors consider a WeChat ID or QR code in the footer too.
+- [ ] **Contact details**: fill in `contact` in `content/site.json` (`email`, `instagram`, `wechat`). All three are empty, so the site currently offers no way to get in touch. The footer and About page pick them up automatically. Prefer a studio address on the domain (e.g. `studio@chenweiruistudio.com`). WeChat is shown on the About page only; for Chinese visitors consider a WeChat ID or QR code in the footer too.
 - [ ] **Image copyright line**: make "All rights reserved" explicit, e.g. "All images © Chen Weirui. Reproduction without permission is prohibited. / 本网站所有图片版权归陈惟蕊所有，未经许可不得转载".
 - [ ] **Photo credits**: credit the photographers of installation views and artwork photos (footer or exhibition pages); often a contractual requirement.
 
@@ -59,4 +59,4 @@ Styling is all in `assets/css/site.css`; behaviour (language, menu, slideshow, l
 ### Elsewhere on the site
 - [ ] **Favicon**: there is none yet; browsers show a blank tab icon.
 - [ ] **404 page**: add a `404.html` ("page not found"); most hosts serve it automatically.
-- [ ] **Domain**: canonical links and `sitemap.xml` use `domain` from `content/site.json` (`https://weiruichenstudio.com/`); `robots.txt` has the same domain typed in by hand. Confirm it is the final domain and is registered and pointed at the host, and update both places if it changes.
+- [x] **Domain**: the live domain is `https://www.chenweiruistudio.com/`. Canonical links and `sitemap.xml` use `domain` from `content/site.json`; `robots.txt` has the same domain typed in by hand. If it changes, update both places and rebuild.
