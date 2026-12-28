@@ -121,6 +121,33 @@ def srcset(im):
     return f'srcset="@/{e(im["thumb"])} {tw}w, @/{e(im["src"])} {im["w"]}w"'
 
 
+def webp(src, sizes):
+    """srcset of the WebP copies of a photo (tools/build_webp.py), "" if there are none.
+    With sizes, the browser picks from every width; without, only the same-size copy is offered,
+    so layouts that rely on the photo's natural size are unchanged."""
+    base = src.removesuffix(".jpg")
+    if not (ROOT / f"{base}.webp").exists() or not dims(src):
+        return ""
+    if not sizes:
+        return f"@/{base}.webp"
+    found = [(f"{base}-{n}.webp", n) for n in (800, 1200)] + [(f"{base}.webp", dims(src)[0])]
+    if dims(f"{base}-t.jpg"):
+        found.insert(0, (f"{base}-t.webp", dims(f"{base}-t.jpg")[0]))
+    return ", ".join(f"@/{p} {n}w" for p, n in found if (ROOT / p).exists())
+
+
+def pictures(html):
+    """Wrap each photo in <picture> with its WebP copies; the JPEG stays as the fallback."""
+    def fix(m):
+        tag = m[0]
+        sizes = re.search(r' sizes="([^"]*)"', tag)
+        # a tag showing the thumbnail but giving sizes can use every width of the full photo
+        src = m[1].replace("-t.jpg", ".jpg") if sizes else m[1]
+        found = webp(src, sizes)
+        return f'<picture><source type="image/webp" srcset="{found}"{sizes[0] if sizes else ""}>{tag}</picture>' if found else tag
+    return re.sub(r'<img [^>]*?\bsrc="@/([^"]+\.jpg)"[^>]*>', fix, html)
+
+
 def title_alt(w, extra=("", "")):
     return tr(alt=(w["title"]["zh"] + extra[0], w["title"]["en"] + extra[1]))
 
@@ -177,6 +204,7 @@ def short_links(html):
 def page(path, active, title, body, desc=None, image="assets/img/works/rebirth-01.jpg"):
     depth = path.count("/")
     p = "../" * depth
+    body = pictures(body)
     body = body.replace('="@/', f'="{p}').replace(", @/", f", {p}")  # @/ = site root (also later srcset entries)
     tz = (L(title, "zh") + " | " if title else "") + "陈惟蕊 Weirui Chen"
     te = (L(title, "en") + " | " if title else "") + "Weirui Chen 陈惟蕊"
@@ -351,7 +379,7 @@ def essay_fig(f, title):
         capx = f'<a href="@/{e(f["href"])}">{capx}</a>'
     cls = "fig portrait" if f.get("portrait") else "fig"
     return (f'<figure class="{cls}" data-zoom="@/{e(f["src"])}" data-cap="{e(cap.split(chr(10))[0] or title)}">'
-            f'<img src="@/{e(f["src"])}"{wh(f["src"])} alt="{e(f.get("alt") or cap)}" loading="lazy">'
+            f'<img src="@/{e(f["src"])}"{wh(f["src"])} alt="{e(f.get("alt") or cap)}" sizes="(max-width:720px) 90vw, 680px" loading="lazy">'
             + (f"<figcaption>{capx}</figcaption>" if cap else "") + "</figure>")
 
 
@@ -569,7 +597,7 @@ for i, w in enumerate(WORKS):
     facts = [("year", B(w["year"])), ("size", B(w["size"])), ("medium", B(w["medium"])), ("series", u(series_key(w)))]
     plates = "".join(f"""
           <figure class="plate" data-zoom="@/{e(im['src'])}" data-cap="{e(w['title']['zh'])} · {e(w['title']['en'])}">
-            <img src="@/{e(im['src'])}" {title_alt(w, (' — ' + UI['zh']['details'], ' — ' + UI['en']['details']) if im['detail'] else ('', ''))} width="{im['w']}" height="{im['h']}" style="--r:{im['w'] / im['h']:.4f}"{' loading="lazy"' if k else ''}>
+            <img src="@/{e(im['src'])}" {title_alt(w, (' — ' + UI['zh']['details'], ' — ' + UI['en']['details']) if im['detail'] else ('', ''))} sizes="(max-width:900px) min(90vw, {round(90 * im['w'] / im['h'])}vh), min(800px, 60vw, {round(90 * im['w'] / im['h'])}vh)" width="{im['w']}" height="{im['h']}" style="--r:{im['w'] / im['h']:.4f}"{' loading="lazy"' if k else ''}>
             {f'<figcaption>{u("details")}</figcaption>' if im['detail'] else ''}
           </figure>""" for k, im in enumerate(w["images"]))
     pages[f"portfolio/{w['slug']}.html"] = ("works", w["title"], f"""
@@ -618,7 +646,7 @@ for slug, s in SHOW.items():
     if not m or not m["images"]:
         continue
     press = [n for pid in s.get("press", []) for n in S["news"] if n["id"] == pid]
-    fig = lambda im: f"""<figure class="reveal" data-zoom="@/{e(im['src'])}" data-cap="{e(s['title']['zh'])} · {e(s['title']['en'])}"><img src="@/{e(im['src'])}" {tr(alt=(s['title']['zh'] + ('，海报' if im['poster'] else '，展览现场'), s['title']['en'] + (' — poster' if im['poster'] else ' — installation view')))} loading="lazy" width="{im['w']}" height="{im['h']}"></figure>"""
+    fig = lambda im: f"""<figure class="reveal" data-zoom="@/{e(im['src'])}" data-cap="{e(s['title']['zh'])} · {e(s['title']['en'])}"><img src="@/{e(im['src'])}" {tr(alt=(s['title']['zh'] + ('，海报' if im['poster'] else '，展览现场'), s['title']['en'] + (' — poster' if im['poster'] else ' — installation view')))} loading="lazy" sizes="(max-width:640px) 90vw, min(400px, 30vw)" width="{im['w']}" height="{im['h']}"></figure>"""
     figs = "".join(f'<div class="m-col">{"".join(map(fig, col))}</div>' for col in split_columns(m["images"]))
     pages[f"exhibitions/{slug}.html"] = ("exhibitions", s["title"], f"""
     <section class="band"><div class="wrap">

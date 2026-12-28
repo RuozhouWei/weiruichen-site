@@ -26,6 +26,8 @@ Then run: `python3 tools/build_site.py` (rewrites every .html and sitemap.xml).
 2. Add its English title to `TITLES` in `tools/build_media.py` (new materials to `MEDIA_EN`).
 3. `python3 tools/build_media.py /path/to/weiruichenstudio.com .` then `python3 tools/build_site.py`.
 
+Step 3 also makes smaller WebP copies of each photo (`tools/build_webp.py`), which the pages load first; the JPEGs are the fallback and the click-to-enlarge view. If you replace a JPEG by hand, run `python3 tools/build_webp.py` and then `python3 tools/build_site.py`.
+
 ### Adding an exhibition
 Add the folder under `2.展览/个展` or `群展`, map it in `SHOWS` in `build_media.py`, re-run it, add an entry with the same `slug` to `shows` in `content/site.json`, then rebuild.
 
